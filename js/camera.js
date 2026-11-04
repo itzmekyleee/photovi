@@ -17,10 +17,34 @@ export const camera = {
   },
 
   async start(video) {
-    this.stream = await navigator.mediaDevices.getUserMedia(this.constraints());
-    video.srcObject = this.stream;
-    await video.play();
-    return this.stream;
+    this.stop();
+    const stream = await navigator.mediaDevices.getUserMedia(this.constraints());
+    this.stream = stream;
+    const track = stream.getVideoTracks()[0];
+    if (track) {
+      track.addEventListener('ended', () => {
+        if (this.stream === stream) this.stream = null;
+      });
+    }
+    if (video) {
+      video.srcObject = stream;
+      try {
+        await video.play();
+      } catch (err) {
+        // AbortError is expected when a new source replaces an old one quickly.
+        if (!err || err.name !== 'AbortError') {
+          this.stop();
+          try {
+            video.srcObject = null;
+          } catch {
+            /* no-op */
+          }
+          throw err;
+        }
+      }
+    }
+    await this.enableAutoFocus();
+    return stream;
   },
 
   async restart(video) {
@@ -33,6 +57,80 @@ export const camera = {
       this.stream.getTracks().forEach((t) => t.stop());
       this.stream = null;
     }
+  },
+
+  // Keep focus, exposure and white balance continuous after the stream starts.
+  async enableAutoFocus() {
+    const track = this.track();
+    if (!track || !track.getCapabilities) return;
+    let caps;
+    try {
+      caps = track.getCapabilities();
+    } catch {
+      return;
+    }
+    const advanced = {};
+    if (Array.isArray(caps.focusMode) && caps.focusMode.includes('continuous')) {
+      advanced.focusMode = 'continuous';
+    }
+    if (Array.isArray(caps.exposureMode) && caps.exposureMode.includes('continuous')) {
+      advanced.exposureMode = 'continuous';
+    }
+    if (Array.isArray(caps.whiteBalanceMode) && caps.whiteBalanceMode.includes('continuous')) {
+      advanced.whiteBalanceMode = 'continuous';
+    }
+    if (!Object.keys(advanced).length) return;
+    try {
+      await track.applyConstraints({ advanced: [advanced] });
+    } catch {
+      /* Not every browser allows advanced constraints. */
+    }
+  },
+
+  // Focus on a normalised point of the video frame (0–1). Uses points of
+  // interest when the device exposes them and falls back to a one-shot focus
+  // cycle, then hands control back to continuous autofocus.
+  async focusAt(x, y) {
+    const track = this.track();
+    if (!track || !track.getCapabilities) return false;
+    let caps;
+    try {
+      caps = track.getCapabilities();
+    } catch {
+      return false;
+    }
+    const modes = Array.isArray(caps.focusMode) ? caps.focusMode : [];
+    const point = {
+      x: Math.min(1, Math.max(0, x)),
+      y: Math.min(1, Math.max(0, y)),
+    };
+    const advanced = {};
+    if (caps.pointsOfInterest) advanced.pointsOfInterest = [point];
+    if (modes.includes('single-shot')) advanced.focusMode = 'single-shot';
+    else if (modes.includes('continuous')) advanced.focusMode = 'continuous';
+    if (!Object.keys(advanced).length) return false;
+    try {
+      await track.applyConstraints({ advanced: [advanced] });
+    } catch {
+      // Retry with just the point if the mode combination was rejected.
+      if (advanced.pointsOfInterest) {
+        try {
+          await track.applyConstraints({
+            advanced: [{ pointsOfInterest: advanced.pointsOfInterest }],
+          });
+        } catch {
+          return false;
+        }
+      } else {
+        return false;
+      }
+    }
+    if (advanced.focusMode === 'single-shot') {
+      setTimeout(() => {
+        if (this.track() === track) this.enableAutoFocus();
+      }, 1400);
+    }
+    return true;
   },
 
   constraints() {
@@ -70,21 +168,21 @@ export const camera = {
 export function cameraErrorMessage(err) {
   const name = err && err.name;
   if (name === 'NotAllowedError' || name === 'PermissionDeniedError') {
-    return 'Permission denied. Click the camera icon in the address bar and allow access, then try again.';
+    return 'Your browser blocked the camera. Click the camera icon in the address bar, allow access, then try again.';
   }
   if (name === 'NotFoundError' || name === 'DevicesNotFoundError') {
     return 'No camera was found on this device.';
   }
   if (name === 'NotReadableError' || name === 'TrackStartError') {
-    return 'Camera is in use by another app. Close it and try again.';
+    return 'Another app is using the camera. Close it and try again.';
   }
   if (name === 'OverconstrainedError') {
-    return 'No camera matches the requested settings.';
+    return 'This camera does not support these settings.';
   }
   if (name === 'SecurityError' || name === 'TypeError') {
-    return 'Camera requires a secure connection. Open via https:// or http://localhost.';
+    return 'The camera needs a secure page. Open this page with https:// or http://localhost.';
   }
-  return 'Camera access failed. Check your browser permissions and try again.';
+  return 'The camera did not turn on. Check your browser settings and try again.';
 }
 
 // The cover-crop source region of (vw × vh) that matches `aspect` (w/h).

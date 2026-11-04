@@ -28,17 +28,20 @@
         <span class="tagline">Snap it. Strip it. Share it.</span>
       </div>
       <div class="topbar-actions">
-        <button class="icon-btn" id="mute-btn" title="Toggle sound" aria-label="Toggle sound">
+        <button class="icon-btn" id="about-btn" title="About Photovi" aria-label="About Photovi">
+          <svg class="icon" aria-hidden="true"><use href="assets/icons/ui-icon-sprite.svg#info"></use></svg>
+        </button>
+        <button class="icon-btn" id="mute-btn" title="Sound on or off" aria-label="Sound on or off">
           <svg class="icon" id="mute-glyph" aria-hidden="true">
             <use href="assets/icons/ui-icon-sprite.svg#sound-on"></use>
           </svg>
         </button>
-        <button class="icon-btn" id="theme-btn" title="Toggle dark mode" aria-label="Toggle dark mode">
+        <button class="icon-btn" id="theme-btn" title="Dark mode on or off" aria-label="Dark mode on or off">
           <svg class="icon" id="theme-glyph" aria-hidden="true">
             <use href="assets/icons/ui-icon-sprite.svg#sun"></use>
           </svg>
         </button>
-        <button class="icon-btn" id="gallery-btn" title="Your strips" aria-label="Open your strips">
+        <button class="icon-btn" id="gallery-btn" title="Open your saved strips" aria-label="Open your saved strips">
           <svg class="icon" aria-hidden="true"><use href="assets/icons/ui-icon-sprite.svg#strip"></use></svg>
         </button>
       </div>
@@ -47,6 +50,12 @@
     <main id="app">
       <!-- SCREEN 1: BOOTH -->
       <section id="screen-booth" class="screen active">
+        <div class="page-head">
+          <div class="gallery-headings">
+            <h2 class="gallery-title">Photo booth</h2>
+            <span class="gallery-sub">Set up your photo strip, then start taking photos.</span>
+          </div>
+        </div>
         <div class="booth">
           <div class="booth-main">
             <div class="stage">
@@ -62,11 +71,11 @@
                   </div>
                   <p class="gate-title">Your camera is off</p>
                   <p class="gate-sub">
-                    Everything stays in your browser. Turn on your camera to get
-                    started.
+                    Turn on your camera to start. Your photos stay on this
+                    device.
                   </p>
                   <button class="btn btn-primary" id="request-camera">
-                    Enable camera
+                    Turn on camera
                   </button>
                   <p class="gate-error" id="gate-error"></p>
                 </div>
@@ -79,10 +88,13 @@
                 <canvas id="live-strip"></canvas>
               </div>
               <div class="capture-block">
-                <div class="shot-counter" id="shot-counter"></div>
+                <div class="shot-status">
+                  <span class="capture-label">Photos taken</span>
+                  <div class="shot-counter" id="shot-counter" aria-label="Photos taken"></div>
+                </div>
                 <button class="btn btn-capture" id="start-capture" disabled>
                   <svg class="icon" aria-hidden="true"><use href="assets/icons/ui-icon-sprite.svg#play"></use></svg>
-                  Start session
+                  Start taking photos
                 </button>
               </div>
             </div>
@@ -99,26 +111,29 @@
               <div class="panel-body" data-tabbody="capture">
                 <section class="panel-section" id="section-frame">
                   <button class="panel-section-header" data-toggle="section-frame">
-                    <span class="panel-group-title">Frame</span>
+                    <span class="panel-group-title">Photo setup</span>
                     <span class="chevron"><svg class="icon" aria-hidden="true"><use href="assets/icons/ui-icon-sprite.svg#chevron-down"></use></svg></span>
                   </button>
                   <div class="panel-section-body">
+                    <p class="section-hint">Pick the shape, layout, and number of photos.</p>
                     <div class="panel-group-grid">
                       <div class="field col-span-2">
-                        <span class="control-label">Orientation</span>
-                        <div class="segmented-control" id="orientation-row"></div>
+                        <span class="control-label" id="orientation-label">Photo direction</span>
+                        <div class="segmented-control" id="orientation-row" role="group" aria-labelledby="orientation-label"></div>
                       </div>
-                      <div class="field col-span-2">
-                        <span class="control-label">Layout</span>
-                        <div class="chips" id="layout-row"></div>
+                      <div class="field">
+                        <span class="control-label" id="layout-label">Photo layout</span>
+                        <div class="chips" id="layout-row" role="group" aria-labelledby="layout-label"></div>
                       </div>
-                      <div class="field col-span-2">
-                        <span class="control-label">Shots</span>
-                        <div class="chips chips-shots" id="shot-row"></div>
-                        <div class="shot-stepper hidden" id="shot-stepper">
-                          <button class="stepper-btn" id="shot-minus" type="button" aria-label="Fewer shots"><svg class="icon" aria-hidden="true"><use href="assets/icons/ui-icon-sprite.svg#minus"></use></svg></button>
-                          <span class="stepper-value" id="shot-value">6</span>
-                          <button class="stepper-btn" id="shot-plus" type="button" aria-label="More shots"><svg class="icon" aria-hidden="true"><use href="assets/icons/ui-icon-sprite.svg#plus"></use></svg></button>
+                      <div class="field">
+                        <span class="control-label" id="shots-label">Number of photos</span>
+                        <div class="shot-controls" role="group" aria-labelledby="shots-label">
+                          <div class="chips chips-shots" id="shot-row"></div>
+                          <div class="shot-stepper hidden" id="shot-stepper">
+                            <button class="stepper-btn" id="shot-minus" type="button" title="Fewer photos" aria-label="Fewer photos"><svg class="icon" aria-hidden="true"><use href="assets/icons/ui-icon-sprite.svg#minus"></use></svg></button>
+                            <span class="stepper-value" id="shot-value">6</span>
+                            <button class="stepper-btn" id="shot-plus" type="button" title="More photos" aria-label="More photos"><svg class="icon" aria-hidden="true"><use href="assets/icons/ui-icon-sprite.svg#plus"></use></svg></button>
+                          </div>
                         </div>
                       </div>
                     </div>
@@ -127,25 +142,26 @@
 
                 <section class="panel-section" id="section-camera">
                   <button class="panel-section-header" data-toggle="section-camera">
-                    <span class="panel-group-title">Camera</span>
+                    <span class="panel-group-title">Camera settings</span>
                     <span class="chevron"><svg class="icon" aria-hidden="true"><use href="assets/icons/ui-icon-sprite.svg#chevron-down"></use></svg></span>
                   </button>
                   <div class="panel-section-body">
+                    <p class="section-hint">Pick a look and set how the camera works.</p>
                     <div class="panel-group-grid">
                       <div class="field col-span-2">
-                        <span class="control-label">Filter</span>
-                        <div class="chips chips-filter" id="filter-row"></div>
+                        <span class="control-label" id="filter-label">Photo filter</span>
+                        <div class="chips chips-filter" id="filter-row" role="group" aria-labelledby="filter-label"></div>
                       </div>
                       <div class="field">
-                        <span class="control-label">Resolution</span>
-                        <div class="chips" id="resolution-row"></div>
+                        <span class="control-label" id="resolution-label">Photo quality</span>
+                        <div class="chips chips-row" id="resolution-row" role="group" aria-labelledby="resolution-label"></div>
                       </div>
                       <div class="field">
-                        <span class="control-label">View</span>
-                        <div class="chips">
-                          <button class="chip" id="flip-camera">Flip camera</button>
-                          <button class="chip" id="mirror-toggle">Mirror: on</button>
-                          <button class="chip hidden" id="torch-btn">Torch</button>
+                        <span class="control-label" id="camera-view-label">Camera options</span>
+                        <div class="chips chips-row" role="group" aria-labelledby="camera-view-label">
+                          <button class="chip" id="flip-camera" title="Switch between the front and back camera">Switch camera</button>
+                          <button class="chip" id="mirror-toggle" title="Turn the mirror preview on or off" aria-label="Mirror preview is on">Mirror: on</button>
+                          <button class="chip hidden" id="torch-btn" title="Turn the flashlight on or off">Flashlight</button>
                         </div>
                       </div>
                     </div>
@@ -161,10 +177,43 @@
                     <span class="chevron"><svg class="icon" aria-hidden="true"><use href="assets/icons/ui-icon-sprite.svg#chevron-down"></use></svg></span>
                   </button>
                   <div class="panel-section-body">
+                    <p class="section-hint">Pick a ready-made look, or make your own colors.</p>
                     <div class="panel-group-grid">
                       <div class="field col-span-2">
-                        <span class="control-label">Preset</span>
-                        <div class="chips chips-theme" id="theme-row"></div>
+                        <span class="control-label" id="theme-preset-label">Ready-made themes</span>
+                        <div class="chips chips-theme" id="theme-row" role="group" aria-labelledby="theme-preset-label"></div>
+                      </div>
+                      <div class="custom-theme-grid hidden" id="custom-theme-controls">
+                        <div class="field">
+                          <span class="control-label">Background</span>
+                          <label class="color-field">
+                            <input type="color" id="custom-bg-color" value="#f5f3ff" />
+                          </label>
+                        </div>
+                        <div class="field">
+                          <span class="control-label">Title text</span>
+                          <label class="color-field">
+                            <input type="color" id="custom-header-color" value="#1e1b4b" />
+                          </label>
+                        </div>
+                        <div class="field">
+                          <span class="control-label">Highlight color</span>
+                          <label class="color-field">
+                            <input type="color" id="custom-accent-color" value="#8b5cf6" />
+                          </label>
+                        </div>
+                        <div class="field">
+                          <span class="control-label">Small text</span>
+                          <label class="color-field">
+                            <input type="color" id="custom-caption-color" value="#9ca3af" />
+                          </label>
+                        </div>
+                        <div class="field custom-span-2">
+                          <span class="control-label">Photo border</span>
+                          <label class="color-field">
+                            <input type="color" id="custom-stroke-color" value="#8b5cf6" />
+                          </label>
+                        </div>
                       </div>
                     </div>
                   </div>
@@ -172,29 +221,30 @@
 
                 <section class="panel-section" id="section-text">
                   <button class="panel-section-header" data-toggle="section-text">
-                    <span class="panel-group-title">Text</span>
+                    <span class="panel-group-title">Your text</span>
                     <span class="chevron"><svg class="icon" aria-hidden="true"><use href="assets/icons/ui-icon-sprite.svg#chevron-down"></use></svg></span>
                   </button>
                   <div class="panel-section-body">
+                    <p class="section-hint">Add a title and a second line under your photos.</p>
                     <div class="panel-group-grid">
                       <div class="field col-span-2">
-                        <span class="control-label">Strip title</span>
-                        <input class="text-input" id="title-input" type="text" maxlength="24" value="PHOTOVI" />
+                        <span class="control-label" id="title-label">Title</span>
+                        <input class="text-input" id="title-input" type="text" maxlength="24" value="PHOTOVI" aria-labelledby="title-label" />
                       </div>
                       <div class="field col-span-2">
-                        <span class="control-label">Subtitle</span>
-                        <input class="text-input" id="subtitle-input" type="text" maxlength="42" placeholder="a little moment" />
+                        <span class="control-label" id="subtitle-label">Second line</span>
+                        <input class="text-input" id="subtitle-input" type="text" maxlength="42" placeholder="a little moment" aria-labelledby="subtitle-label" />
                       </div>
                       <div class="field">
-                        <span class="control-label">Accent</span>
+                        <span class="control-label">Highlight color</span>
                         <label class="color-field">
-                          <input type="color" id="accent-color" value="#8b5cf6" />
+                          <input type="color" id="accent-color" value="#8b5cf6" aria-label="Highlight color" />
                         </label>
                       </div>
                       <div class="field">
-                        <span class="control-label">Backdrop</span>
+                        <span class="control-label">Background</span>
                         <label class="color-field">
-                          <input type="color" id="bg-color" value="#f5f3ff" />
+                          <input type="color" id="bg-color" value="#f5f3ff" aria-label="Background color" />
                         </label>
                       </div>
                     </div>
@@ -208,42 +258,65 @@
 
       <!-- SCREEN 2: RESULT -->
       <section id="screen-result" class="screen">
-        <div class="result-layout">
-          <div class="result-main">
-            <div class="result-wrap">
-              <canvas id="result-canvas"></canvas>
-            </div>
-            <div class="result-actions">
-              <button class="btn btn-primary btn-sm" id="dl-png"><svg class="icon" aria-hidden="true"><use href="assets/icons/ui-icon-sprite.svg#download"></use></svg>PNG</button>
-              <button class="btn btn-ghost btn-sm" id="dl-jpg"><svg class="icon" aria-hidden="true"><use href="assets/icons/ui-icon-sprite.svg#download"></use></svg>JPG</button>
-              <button class="btn btn-ghost btn-sm" id="copy-btn"><svg class="icon" aria-hidden="true"><use href="assets/icons/ui-icon-sprite.svg#copy"></use></svg>Copy</button>
-              <button class="btn btn-ghost btn-sm" id="share-btn"><svg class="icon" aria-hidden="true"><use href="assets/icons/ui-icon-sprite.svg#share"></use></svg>Share</button>
-              <button class="btn btn-ghost btn-sm" id="gif-btn"><svg class="icon" aria-hidden="true"><use href="assets/icons/ui-icon-sprite.svg#film"></use></svg>GIF</button>
-            </div>
+        <div class="page-head result-page-head">
+          <button class="icon-btn gallery-back result-back" id="result-back" title="Back to booth" aria-label="Back to booth">
+            <svg class="icon" aria-hidden="true"><use href="assets/icons/ui-icon-sprite.svg#arrow-left"></use></svg>
+          </button>
+          <div class="result-head-info">
+            <h2 class="gallery-title">Your photo strip</h2>
+            <span class="result-strip-info" id="result-strip-info">3 photos • Landscape</span>
           </div>
-          <aside class="result-side">
-            <div class="side-section">
-              <div class="side-title">Frames</div>
-              <div class="frame-list" id="frame-list"></div>
-              <div class="side-actions">
-                <button class="btn btn-ghost" id="retake-all">Retake all</button>
-                <button class="btn btn-primary" id="new-session">New session</button>
-              </div>
-            </div>
-
+        </div>
+        <div class="result-layout">
+          <aside class="result-side result-side-left" aria-label="Stickers">
             <div class="side-section" id="sticker-section">
               <div class="side-title">
-                Stickers
-                <span class="side-hint">select a frame first</span>
+                <span class="side-icon">✨</span>
+                <span>Stickers</span>
+                <span class="side-hint">Pick a photo first</span>
               </div>
               <div class="sticker-row" id="sticker-row"></div>
               <div class="stick-controls">
                 <label class="stick-size">
-                  <span>Size</span>
+                  <span>Sticker size</span>
                   <input type="range" id="stick-size" min="12" max="46" value="26" />
                 </label>
-                <button class="chip" id="remove-sticker">Remove sticker</button>
-                <button class="chip chip-muted" id="clear-stickers">Clear all</button>
+                <div class="stick-actions">
+                  <button class="chip" id="remove-sticker">Remove sticker</button>
+                  <button class="chip chip-muted" id="clear-stickers">Remove all</button>
+                </div>
+              </div>
+            </div>
+          </aside>
+
+          <div class="result-main">
+            <div class="result-wrap">
+              <canvas id="result-canvas"></canvas>
+            </div>
+            <div class="action-block">
+              <span class="control-label">Save or share</span>
+              <div class="result-actions">
+                <button class="btn btn-primary btn-sm" id="dl-png" title="Download as a PNG image"><svg class="icon" aria-hidden="true"><use href="assets/icons/ui-icon-sprite.svg#download"></use></svg>Save PNG</button>
+                <button class="btn btn-ghost btn-sm" id="dl-jpg" title="Download as a JPG image"><svg class="icon" aria-hidden="true"><use href="assets/icons/ui-icon-sprite.svg#download"></use></svg>Save JPG</button>
+                <button class="btn btn-ghost btn-sm" id="copy-btn" title="Copy the image"><svg class="icon" aria-hidden="true"><use href="assets/icons/ui-icon-sprite.svg#copy"></use></svg>Copy image</button>
+                <button class="btn btn-ghost btn-sm" id="share-btn" title="Share the image"><svg class="icon" aria-hidden="true"><use href="assets/icons/ui-icon-sprite.svg#share"></use></svg>Share</button>
+                <button class="btn btn-ghost btn-sm" id="gif-btn" title="Download a moving GIF"><svg class="icon" aria-hidden="true"><use href="assets/icons/ui-icon-sprite.svg#film"></use></svg>Save GIF</button>
+              </div>
+            </div>
+          </div>
+
+          <aside class="result-side result-side-right" aria-label="Photos">
+            <div class="side-section">
+              <div class="side-title">
+                <span class="side-icon">📷</span>
+                <span>Photos</span>
+                <span class="side-hint">Tap a photo to select it</span>
+              </div>
+              <p class="side-note">Use the buttons on each photo to retake, move, or remove it.</p>
+              <div class="frame-list" id="frame-list"></div>
+              <div class="side-actions">
+                <button class="btn btn-ghost" id="retake-all">Retake all photos</button>
+                <button class="btn btn-primary" id="new-session">Start new session</button>
               </div>
             </div>
           </aside>
@@ -261,23 +334,32 @@
             <span class="gallery-sub" id="gallery-sub"></span>
           </div>
         </div>
-        <div class="gallery-filters" id="gallery-filters"></div>
+        <div class="gallery-filter-block">
+          <span class="control-label" id="gallery-filter-label">Show</span>
+          <div class="gallery-filters" id="gallery-filters" role="group" aria-labelledby="gallery-filter-label"></div>
+        </div>
         <div class="gallery-grid" id="gallery-grid"></div>
         <div class="gallery-empty hidden" id="gallery-empty">
           <div class="gallery-empty-icon"><svg class="icon" aria-hidden="true"><use href="assets/icons/ui-icon-sprite.svg#strip"></use></svg></div>
-          <p>No strips yet. Take your first one and it will live here, safely in your browser.</p>
+          <p>No strips yet. Take your first one and it will show up here.</p>
           <button class="btn btn-primary" data-screen-link="booth">Take a strip</button>
         </div>
       </section>
 
       <!-- SCREEN 4: RECORD -->
       <section id="screen-record" class="screen">
+        <div class="page-head">
+          <div class="gallery-headings">
+            <h2 class="gallery-title">Saved strip</h2>
+            <span class="gallery-sub">View, save, share, or delete this strip.</span>
+          </div>
+        </div>
         <div class="result-layout">
           <div class="result-main">
             <div class="result-wrap">
               <canvas id="record-canvas"></canvas>
-              <button class="record-nav record-nav-prev" id="record-prev" type="button" aria-label="Previous strip"><svg class="icon" aria-hidden="true"><use href="assets/icons/ui-icon-sprite.svg#chevron-left"></use></svg></button>
-              <button class="record-nav record-nav-next" id="record-next" type="button" aria-label="Next strip"><svg class="icon" aria-hidden="true"><use href="assets/icons/ui-icon-sprite.svg#chevron-right"></use></svg></button>
+              <button class="record-nav record-nav-prev" id="record-prev" type="button" title="Previous strip" aria-label="Previous strip"><svg class="icon" aria-hidden="true"><use href="assets/icons/ui-icon-sprite.svg#chevron-left"></use></svg></button>
+              <button class="record-nav record-nav-next" id="record-next" type="button" title="Next strip" aria-label="Next strip"><svg class="icon" aria-hidden="true"><use href="assets/icons/ui-icon-sprite.svg#chevron-right"></use></svg></button>
             </div>
           </div>
           <aside class="result-side">
@@ -288,18 +370,106 @@
               </div>
               <div class="record-meta" id="record-meta"></div>
               <div class="side-actions">
-                <button class="btn btn-ghost" id="record-back"><svg class="icon" aria-hidden="true"><use href="assets/icons/ui-icon-sprite.svg#arrow-left"></use></svg>Back</button>
-                <button class="btn btn-danger" id="record-delete"><svg class="icon" aria-hidden="true"><use href="assets/icons/ui-icon-sprite.svg#trash"></use></svg>Delete</button>
+                <button class="btn btn-ghost" id="record-back"><svg class="icon" aria-hidden="true"><use href="assets/icons/ui-icon-sprite.svg#arrow-left"></use></svg>Back to strips</button>
+                <button class="btn btn-danger" id="record-delete"><svg class="icon" aria-hidden="true"><use href="assets/icons/ui-icon-sprite.svg#trash"></use></svg>Delete strip</button>
               </div>
             </div>
-            <div class="result-actions result-actions-side">
-              <button class="btn btn-primary" id="rec-dl-png"><svg class="icon" aria-hidden="true"><use href="assets/icons/ui-icon-sprite.svg#download"></use></svg>PNG</button>
-              <button class="btn btn-ghost" id="rec-dl-jpg"><svg class="icon" aria-hidden="true"><use href="assets/icons/ui-icon-sprite.svg#download"></use></svg>JPG</button>
-              <button class="btn btn-ghost" id="rec-copy-btn"><svg class="icon" aria-hidden="true"><use href="assets/icons/ui-icon-sprite.svg#copy"></use></svg>Copy</button>
-              <button class="btn btn-ghost" id="rec-share-btn"><svg class="icon" aria-hidden="true"><use href="assets/icons/ui-icon-sprite.svg#share"></use></svg>Share</button>
-              <button class="btn btn-ghost" id="rec-gif-btn"><svg class="icon" aria-hidden="true"><use href="assets/icons/ui-icon-sprite.svg#film"></use></svg>GIF</button>
+            <div class="side-section">
+              <div class="side-title">Save or share</div>
+              <div class="result-actions result-actions-side">
+                <button class="btn btn-primary" id="rec-dl-png" title="Download as a PNG image"><svg class="icon" aria-hidden="true"><use href="assets/icons/ui-icon-sprite.svg#download"></use></svg>Save PNG</button>
+                <button class="btn btn-ghost" id="rec-dl-jpg" title="Download as a JPG image"><svg class="icon" aria-hidden="true"><use href="assets/icons/ui-icon-sprite.svg#download"></use></svg>Save JPG</button>
+                <button class="btn btn-ghost" id="rec-copy-btn" title="Copy the image"><svg class="icon" aria-hidden="true"><use href="assets/icons/ui-icon-sprite.svg#copy"></use></svg>Copy image</button>
+                <button class="btn btn-ghost" id="rec-share-btn" title="Share the image"><svg class="icon" aria-hidden="true"><use href="assets/icons/ui-icon-sprite.svg#share"></use></svg>Share</button>
+                <button class="btn btn-ghost" id="rec-gif-btn" title="Download a moving GIF"><svg class="icon" aria-hidden="true"><use href="assets/icons/ui-icon-sprite.svg#film"></use></svg>Save GIF</button>
+              </div>
             </div>
           </aside>
+        </div>
+      </section>
+
+      <!-- SCREEN 5: ABOUT -->
+      <section id="screen-about" class="screen">
+        <div class="about">
+          <div class="gallery-head about-head">
+            <button class="icon-btn gallery-back" id="about-back" title="Back" aria-label="Back">
+              <svg class="icon" aria-hidden="true"><use href="assets/icons/ui-icon-sprite.svg#arrow-left"></use></svg>
+            </button>
+            <div class="gallery-headings">
+              <h2 class="gallery-title">About Photovi</h2>
+              <span class="gallery-sub">A school project by Fantastic4</span>
+            </div>
+          </div>
+
+          <div class="about-hero">
+            <span class="about-badge">School project</span>
+            <h3 class="about-hero-title">Photovi</h3>
+            <p class="about-lede">
+              Photovi is a simple photo booth that runs in your browser. You can
+              take photo strips, add filters and stickers, and pick a theme.
+              Everything happens on your own device, so your photos stay private.
+            </p>
+          </div>
+
+          <div class="about-grid">
+            <section class="about-card">
+              <div class="about-card-header">
+                <span class="about-card-icon">🎓</span>
+                <h3 class="about-card-title">School project</h3>
+              </div>
+              <p>
+                Photovi was made for a school requirement in
+                <strong>Interactive Media Development</strong> at
+                <a href="https://comteq.edu.ph" target="_blank" rel="noopener noreferrer">COMTEQ Computer and Business College</a>
+                for school year 2026&ndash;2027.
+              </p>
+              <p>
+                It is a student project. It is not an official product or a
+                product for sale.
+              </p>
+            </section>
+
+            <section class="about-card">
+              <div class="about-card-header">
+                <span class="about-card-icon">👥</span>
+                <h3 class="about-card-title">Team</h3>
+              </div>
+              <p class="about-card-sub">Fantastic4</p>
+              <ul class="about-people">
+                <li>Lawrence Brian Dejan</li>
+                <li>Neoh Del Prado</li>
+                <li>Juliamay Nina Estrada</li>
+                <li>Kyle Tristan Turno</li>
+              </ul>
+            </section>
+
+            <section class="about-card about-card-wide">
+              <div class="about-card-header">
+                <span class="about-card-icon">🤖</span>
+                <h3 class="about-card-title">How AI helped</h3>
+              </div>
+              <p>
+                We used AI tools to help write code, fix bugs, and write these
+                notes. We checked and tested everything before adding it to
+                Photovi.
+              </p>
+            </section>
+
+            <section class="about-card about-card-wide">
+              <div class="about-card-header">
+                <span class="about-card-icon">🔒</span>
+                <h3 class="about-card-title">Your privacy</h3>
+              </div>
+              <p>
+                Photovi does not send your photos to a server. Your photos are
+                saved only in this browser, on your own device.
+              </p>
+            </section>
+          </div>
+
+          <p class="about-footer">
+            &copy; 2026 Fantastic4 &middot; Made with HTML, CSS, and JavaScript
+          </p>
         </div>
       </section>
     </main>
@@ -310,11 +480,11 @@
       <div class="modal-card">
         <h3 class="modal-title" id="confirm-title">Delete this strip?</h3>
         <p class="modal-text" id="confirm-text">
-          This strip will be permanently removed from your gallery.
+          This strip will be removed from your saved strips. You cannot undo this.
         </p>
         <div class="modal-actions">
           <button class="btn btn-ghost" id="confirm-cancel">Cancel</button>
-          <button class="btn btn-danger" id="confirm-ok">Delete</button>
+          <button class="btn btn-danger" id="confirm-ok">Delete strip</button>
         </div>
       </div>
     </div>

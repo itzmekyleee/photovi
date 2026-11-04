@@ -1,11 +1,11 @@
 // Central configuration: filters, layouts, orientations, themes.
 
 export const FILTERS = [
-  { id: 'original', label: 'Original', css: 'none' },
-  { id: 'noir', label: 'Noir', css: 'grayscale(1) contrast(1.2) brightness(0.95)' },
-  { id: 'vintage', label: 'Vintage', css: 'sepia(0.45) contrast(1.05) brightness(1.05) saturate(1.15)' },
-  { id: 'cool', label: 'Cool', css: 'saturate(1.3) hue-rotate(-8deg) contrast(1.05) brightness(1.02)' },
-  { id: 'flash', label: 'Flash', css: 'saturate(1.45) contrast(1.18) brightness(1.1)' },
+  { id: 'original', label: 'Normal', css: 'none' },
+  { id: 'noir', label: 'Black & white', css: 'grayscale(1) contrast(1.2) brightness(0.95)' },
+  { id: 'vintage', label: 'Warm', css: 'sepia(0.45) contrast(1.05) brightness(1.05) saturate(1.15)' },
+  { id: 'cool', label: 'Blue', css: 'saturate(1.3) hue-rotate(-8deg) contrast(1.05) brightness(1.02)' },
+  { id: 'flash', label: 'Bright', css: 'saturate(1.45) contrast(1.18) brightness(1.1)' },
 ];
 
 export const ORIENTATIONS = {
@@ -30,7 +30,18 @@ export const THEMES = [
   { id: 'pastel', label: 'Pastel', bg: '#fdf3f5', header: '#5a4a56', accent: '#ef7fa3', caption: '#a68f9c', cellStroke: 'rgba(239,127,163,0.35)' },
   { id: 'studio', label: 'Studio', bg: '#eef0f3', header: '#22262b', accent: '#3b5bdb', caption: '#7d8590', cellStroke: 'rgba(59,91,219,0.4)' },
   { id: 'film', label: 'Film', bg: '#26201a', header: '#f5ead7', accent: '#e0b354', caption: '#b4a184', cellStroke: 'rgba(224,179,84,0.4)' },
+  { id: 'custom', label: 'Custom', bg: '#f5f3ff', header: '#1e1b4b', accent: '#8b5cf6', caption: '#9ca3af', cellStroke: '#8b5cf6' },
 ];
+
+// The palette a new custom theme starts from. Kept separate from THEMES so the
+// preset list stays a list of ready-made looks.
+export const CUSTOM_THEME_DEFAULTS = {
+  bg: '#f5f3ff',
+  header: '#1e1b4b',
+  accent: '#8b5cf6',
+  caption: '#9ca3af',
+  cellStroke: '#8b5cf6',
+};
 
 export const RES_OPTIONS = [
   { id: 'auto', label: 'Auto' },

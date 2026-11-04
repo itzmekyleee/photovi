@@ -86,6 +86,7 @@ import {
     record: null, // { id, rec, urls, canvas }
     recordIndex: 0,
     galleryFilter: 'all',
+    galleryPages: {},
     customShots: 6,
     customActive: false,
     liveInterval: null,
@@ -126,6 +127,7 @@ import {
     result: $('screen-result'),
     gallery: $('screen-gallery'),
     record: $('screen-record'),
+    about: $('screen-about'),
   };
 
   const galleryGrid = $('gallery-grid');
@@ -207,6 +209,7 @@ import {
   }
 
   let currentScreen = 'booth';
+  let screenBeforeAbout = 'booth';
 
   const DIRECTION_MAP = {
     'booth,result': 'up',
@@ -248,6 +251,7 @@ import {
       next.classList.remove(inClass);
       next.classList.add('active');
       next.removeEventListener('animationend', finish);
+      if (name === 'booth') recoverCamera();
     };
     next.addEventListener('animationend', finish);
 
@@ -307,7 +311,13 @@ import {
       });
       row.appendChild(btn);
     }
-    shotStepper.classList.toggle('hidden', !custom);
+    if (!custom) {
+      shotStepper.classList.add('hidden');
+      shotStepper.classList.remove('shot-stepper-show');
+    } else {
+      shotStepper.classList.remove('hidden');
+      shotStepper.classList.add('shot-stepper-show');
+    }
     shotValue.textContent = custom ? state.shots : '';
   }
 
@@ -396,21 +406,43 @@ import {
 
   function buildThemeChips() {
     const row = $('theme-row');
+    const customControls = $('custom-theme-controls');
     row.innerHTML = '';
     THEMES.forEach((t) => {
       const btn = el('button', 'chip');
       btn.textContent = t.label;
       btn.classList.toggle('active', t.id === state.themeId);
       btn.addEventListener('click', () => {
+        const previousThemeId = state.themeId;
         state.themeId = t.id;
-        state.accent = t.accent;
-        state.bg = t.bg;
+        if (t.id === 'custom') {
+          // Seed Custom from the colors of the theme you were just viewing, so
+          // Custom starts as an editable copy of that look.
+          const previous = THEMES.find((x) => x.id === previousThemeId) || THEMES[0];
+          state.custom = {
+            bg: state.bg,
+            header: previous.header,
+            accent: state.accent,
+            caption: previous.caption,
+            cellStroke: previous.cellStroke,
+          };
+          state.customTouched = true;
+          state.accent = state.custom.accent;
+          state.bg = state.custom.bg;
+        } else {
+          // Presets lock their colors — they cannot be overridden by the color
+          // inputs until Custom is selected.
+          state.accent = t.accent;
+          state.bg = t.bg;
+        }
         buildThemeChips();
         syncStyleToPanel();
         saveStyle();
       });
       row.appendChild(btn);
     });
+    // Only allow custom color editing when the Custom theme is selected.
+    customControls.classList.toggle('hidden', state.themeId !== 'custom');
   }
 
   function buildResChips() {
@@ -438,8 +470,11 @@ import {
   function syncStyleToPanel() {
     $('title-input').value = state.title;
     $('subtitle-input').value = state.subtitle;
+    const presetLocked = state.themeId !== 'custom';
     $('accent-color').value = state.accent;
     $('bg-color').value = state.bg;
+    $('accent-color').disabled = presetLocked;
+    $('bg-color').disabled = presetLocked;
     buildThemeChips();
   }
 
@@ -491,19 +526,72 @@ import {
   }
 
   // ---------- Camera ----------
-  async function startCamera() {
+  let cameraWanted = false;
+
+  function suspendCamera() {
+    if (camera.isRunning()) {
+      camera.stop();
+      gate.style.display = '';
+      startBtn.disabled = true;
+      viewfinder.classList.remove('live');
+    }
+  }
+
+  async function recoverCamera() {
+    if (!cameraWanted) return;
+    // Camera is running but video may be frozen/paused after being hidden.
+    if (camera.isRunning()) {
+      try {
+        await video.play();
+        resizeLive();
+        updateThumbnails();
+        updateTorchUI();
+        return;
+      } catch {
+        // Video play failed, restart camera below.
+        camera.stop();
+      }
+    }
     gateError.textContent = '';
     if (!window.isSecureContext) {
       gateError.textContent =
-        'Camera requires a secure connection. Open this page via https:// or http://localhost, not file://.';
+        'The camera needs a secure page. Open this page with https:// or http://localhost, not as a file.';
       return;
     }
     if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
-      gateError.textContent = 'Camera API is not available in this browser.';
+      gateError.textContent = 'This browser does not support the camera.';
       return;
     }
     try {
       await camera.start(video);
+      gate.style.display = 'none';
+      startBtn.disabled = false;
+      viewfinder.classList.add('live');
+      resizeLive();
+      if (!state.liveInterval) state.liveInterval = setInterval(updateThumbnails, 220);
+      updateThumbnails();
+      updateTorchUI();
+    } catch (err) {
+      gateError.textContent = cameraErrorMessage(err);
+      gate.style.display = '';
+      startBtn.disabled = true;
+    }
+  }
+
+  async function startCamera() {
+    gateError.textContent = '';
+    if (!window.isSecureContext) {
+      gateError.textContent =
+        'The camera needs a secure page. Open this page with https:// or http://localhost, not as a file.';
+      return;
+    }
+    if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+      gateError.textContent = 'This browser does not support the camera.';
+      return;
+    }
+    try {
+      await camera.start(video);
+      cameraWanted = true;
       gate.style.display = 'none';
       startBtn.disabled = false;
       viewfinder.classList.add('live');
@@ -525,7 +613,7 @@ import {
       updateThumbnails();
       updateTorchUI();
     } catch (e) {
-      toast('Could not switch camera.', true);
+      toast('Could not switch the camera.', true);
     }
   }
 
@@ -540,7 +628,7 @@ import {
     if (!camera.torchSupported()) return;
     await camera.setTorch(!camera.torqueState);
     updateTorchUI();
-    toast(camera.torqueState ? 'Torch on' : 'Torch off');
+    toast(camera.torqueState ? 'Light on' : 'Light off');
   }
 
   function toggleMirror() {
@@ -660,12 +748,25 @@ import {
     state.frames.forEach((src, i) => {
       const item = el('div', 'frame-item' + (state.selectedFrame === i ? ' selected' : ''));
 
+      const selectBtn = document.createElement('button');
+      selectBtn.type = 'button';
+      selectBtn.className = 'frame-select';
+      selectBtn.setAttribute('aria-pressed', String(state.selectedFrame === i));
+      selectBtn.setAttribute('aria-label', `Select photo ${i + 1}`);
+
       const img = document.createElement('img');
-      img.alt = `Frame ${i + 1}`;
+      img.alt = '';
       if (src) img.src = src;
       else img.style.visibility = 'hidden';
 
-      const num = el('span', 'frame-num', String(i + 1));
+      const meta = el('div', 'frame-meta');
+      meta.append(
+        el('span', 'frame-num', `Frame ${i + 1}`),
+        el('span', 'frame-sub', ORIENTATIONS[state.orientation].label),
+      );
+
+      selectBtn.append(img, meta, el('span', 'frame-state', 'Selected'));
+
       const tools = el('div', 'frame-tools');
 
       const addTool = (name, title, disabled, fn) => {
@@ -682,19 +783,26 @@ import {
         tools.appendChild(b);
       };
 
-      addTool('retake', 'Retake this frame', state.sessionRunning || !camera.isRunning(), () => retakeFrame(i));
-      addTool('chevron-left', 'Move left', i === 0 || state.sessionRunning, () => moveFrame(i, -1));
-      addTool('chevron-right', 'Move right', i === state.frames.length - 1 || state.sessionRunning, () => moveFrame(i, 1));
-      addTool('close', 'Remove frame', state.sessionRunning, () => deleteFrame(i));
+      addTool('retake', 'Retake this photo', state.sessionRunning || !camera.isRunning(), () => retakeFrame(i));
+      addTool('chevron-left', 'Move photo left', i === 0 || state.sessionRunning, () => moveFrame(i, -1));
+      addTool('chevron-right', 'Move photo right', i === state.frames.length - 1 || state.sessionRunning, () => moveFrame(i, 1));
+      addTool('close', 'Remove photo', state.sessionRunning, () => deleteFrame(i));
 
-      item.append(img, num, tools);
-      item.addEventListener('click', () => {
+      item.append(selectBtn, tools);
+      const select = () => {
         state.selectedFrame = i;
         state.selectedSticker = null;
         renderFrameList();
-      });
+      };
+      item.addEventListener('click', select);
       list.appendChild(item);
     });
+
+    const info = $('result-strip-info');
+    if (info) {
+      const orient = ORIENTATIONS[state.orientation];
+      info.textContent = `${state.frames.length} photo${state.frames.length !== 1 ? 's' : ''} • ${orient.label}`;
+    }
   }
 
   async function retakeFrame(i) {
@@ -770,7 +878,7 @@ import {
   function addSticker(id) {
     const i = state.selectedFrame;
     if (i == null || state.frames[i] == null) {
-      toast('Select a frame to decorate it.');
+      toast('Pick a photo first, then add a sticker.');
       return;
     }
     if (!state.stickerMap[i]) state.stickerMap[i] = [];
@@ -958,7 +1066,7 @@ import {
       });
       return saved;
     } catch (e) {
-      toast('Could not save to your gallery.', true);
+      toast('Could not save to your strips.', true);
       return null;
     }
   }
@@ -1012,13 +1120,14 @@ import {
   function buildGalleryFilters() {
     galleryFilters.innerHTML = '';
     const options = [
-      { id: 'all', label: 'All' },
+      { id: 'all', label: 'All strips' },
       ...Object.values(ORIENTATIONS).map((o) => ({ id: o.id, label: o.label })),
       ...LAYOUTS.map((l) => ({ id: l.id, label: l.label })),
     ];
     options.forEach((opt) => {
       const chip = el('button', 'chip');
       chip.textContent = opt.label;
+      chip.setAttribute('aria-label', 'Show ' + opt.label);
       chip.classList.toggle('active', opt.id === state.galleryFilter);
       chip.addEventListener('click', () => {
         state.galleryFilter = opt.id;
@@ -1050,6 +1159,13 @@ import {
     const buildCard = (rec, idx) => {
       const card = el('div', 'gallery-card');
       card.style.animationDelay = `${Math.min((idx || 0) * 45, 360)}ms`;
+      card.setAttribute('role', 'button');
+      card.setAttribute('tabindex', '0');
+      const dateLabel = new Date(rec.ts).toLocaleDateString(undefined, {
+        month: 'short',
+        day: 'numeric',
+      });
+      card.setAttribute('aria-label', `Open strip ${rec.stripNumber} from ${dateLabel}`);
       const thumb = el('div', 'gallery-thumb');
       const c = document.createElement('canvas');
       const meta = el('div', 'gallery-card-meta');
@@ -1058,21 +1174,29 @@ import {
         el(
           'span',
           null,
-          new Date(rec.ts).toLocaleDateString(undefined, { month: 'short', day: 'numeric' }),
+          dateLabel,
         ),
       );
       card.append(thumb, meta);
       thumb.appendChild(c);
       card.addEventListener('click', () => openRecord(rec.id, 0, true));
+      card.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          openRecord(rec.id, 0, true);
+        }
+      });
       composeThumb(c, rec);
       return card;
     };
 
     galleryEmpty.querySelector('p').textContent = galleryRecords.length
-      ? 'No strips match this filter.'
-      : 'No strips yet. Take your first one and it will live here, safely in your browser.';
+      ? 'No strips match this filter. Try another filter.'
+      : 'No strips yet. Take your first one and it will show up here.';
     galleryEmpty.classList.toggle('hidden', filtered.length > 0);
     galleryView = [];
+
+    const GALLERY_PAGE_SIZE = 10;
 
     const groups = new Map();
     filtered.forEach((rec) => {
@@ -1086,25 +1210,51 @@ import {
       if (!group || !group.length) return;
       const section = el('div', 'gallery-section');
       const head = el('div', 'gallery-section-head');
+      const page = state.galleryPages[l.id] ?? 0;
+      const totalPages = Math.max(1, Math.ceil(group.length / GALLERY_PAGE_SIZE));
       head.appendChild(el('h3', 'gallery-section-title', l.label));
       head.appendChild(
         el(
           'span',
           'gallery-section-count',
-          `${group.length} strip${group.length === 1 ? '' : 's'}`,
+          `${group.length} strip${group.length === 1 ? '' : 's'} · Page ${page + 1} of ${totalPages}`,
         ),
       );
       const groupGrid = el('div', 'gallery-grid');
       const ordered = group.slice().sort((a, b) => cmpHeight(a) - cmpHeight(b));
-      ordered.forEach((rec, idx) => groupGrid.appendChild(buildCard(rec, idx)));
+      const pageStart = page * GALLERY_PAGE_SIZE;
+      const pageItems = ordered.slice(pageStart, pageStart + GALLERY_PAGE_SIZE);
+      pageItems.forEach((rec, idx) => groupGrid.appendChild(buildCard(rec, idx)));
       ordered.forEach((rec) => galleryView.push(rec));
+
       section.append(head, groupGrid);
+
+      // Page buttons — only show when there is more than one page.
+      if (totalPages > 1) {
+        const pageBar = el('div', 'gallery-page-bar');
+        for (let p = 0; p < totalPages; p++) {
+          const btn = el('button', 'page-btn');
+          btn.textContent = String(p + 1);
+          btn.setAttribute('aria-label', `Page ${p + 1}`);
+          if (p === page) {
+            btn.classList.add('active');
+            btn.setAttribute('aria-current', 'true');
+          }
+          btn.addEventListener('click', () => {
+            state.galleryPages[l.id] = p;
+            renderGallery();
+          });
+          pageBar.appendChild(btn);
+        }
+        section.append(pageBar);
+      }
+
       grid.appendChild(section);
     });
   }
 
   function filterChipLabel(id) {
-    if (id === 'all') return 'All';
+    if (id === 'all') return 'All strips';
     const o = ORIENTATIONS[id];
     if (o) return o.label;
     const l = layoutById(id);
@@ -1151,7 +1301,11 @@ import {
 
     $('record-title').textContent = `Strip #${rec.stripNumber}`;
     $('record-meta').textContent = [
-      new Date(rec.ts).toLocaleDateString(undefined, { year: 'numeric', month: 'long', day: 'numeric' }),
+      `Saved on ${new Date(rec.ts).toLocaleDateString(undefined, {
+        year: 'numeric',
+        month: 'long',
+        day: 'numeric',
+      })}`,
       layoutById(rec.layout).label,
       ORIENTATIONS[rec.orientation] ? ORIENTATIONS[rec.orientation].label : 'Portrait',
     ].join(' · ');
@@ -1230,7 +1384,7 @@ import {
     try {
       await deleteStrip(id);
     } catch {
-      toast('Could not delete.', true);
+      toast('Could not delete this strip.', true);
       return;
     }
     releaseRecord();
@@ -1263,20 +1417,23 @@ import {
   async function doCopy() {
     await composeResult();
     const ok = await copyCanvas(resultCanvas);
-    toast(ok ? 'Copied to clipboard.' : 'Copy failed.', !ok);
+    toast(ok ? 'Image copied.' : 'Could not copy the image.', !ok);
   }
 
   async function doShare() {
     await composeResult();
     if (state.frames.length < 1) return;
     const ok = await shareCanvas(resultCanvas, recordFilename());
-    toast(ok ? 'Sharing…' : 'Sharing not available here.', !ok);
+    toast(
+      ok ? 'Opening the share menu…' : 'Sharing is not available in this browser.',
+      !ok,
+    );
   }
 
   async function doGIF() {
     await composeResult();
     try {
-      toast('Rendering loop…');
+      toast('Making GIF…');
       const { blob } = await buildGIF({
         frames: state.frames,
         orientation: ORIENTATIONS[state.orientation],
@@ -1285,7 +1442,7 @@ import {
       downloadGIFBlob(blob, recordFilename('gif'));
       toast('GIF saved.');
     } catch (e) {
-      toast('GIF failed here — try PNG or JPG.', true);
+      toast('Could not make the GIF. Try a PNG or JPG instead.', true);
     }
   }
 
@@ -1298,19 +1455,22 @@ import {
   async function recordCopy() {
     if (!state.record || !state.record.canvas) return;
     const ok = await copyCanvas(state.record.canvas);
-    toast(ok ? 'Copied to clipboard.' : 'Copy failed.', !ok);
+    toast(ok ? 'Image copied.' : 'Could not copy the image.', !ok);
   }
 
   async function recordShare() {
     if (!state.record || !state.record.canvas) return;
     const ok = await shareCanvas(state.record.canvas, `photovi-strip-${state.record.rec.stripNumber}`);
-    toast(ok ? 'Sharing…' : 'Sharing not available here.', !ok);
+    toast(
+      ok ? 'Opening the share menu…' : 'Sharing is not available in this browser.',
+      !ok,
+    );
   }
 
   async function recordGIF() {
     if (!state.record) return;
     try {
-      toast('Rendering loop…');
+      toast('Making GIF…');
       const orientation = ORIENTATIONS[state.record.rec.orientation] || ORIENTATIONS.portrait;
       const { blob } = await buildGIF({
         frames: state.record.urls,
@@ -1320,7 +1480,7 @@ import {
       downloadGIFBlob(blob, recordFilename('gif'));
       toast('GIF saved.');
     } catch (e) {
-      toast('GIF failed here — try PNG or JPG.', true);
+      toast('Could not make the GIF. Try a PNG or JPG instead.', true);
     }
   }
 
@@ -1475,8 +1635,14 @@ import {
       openGallery('right');
     });
     $('record-delete').addEventListener('click', deleteCurrentRecord);
-    $('record-prev').addEventListener('click', () => navRecord(-1));
-    $('record-next').addEventListener('click', () => navRecord(1));
+    $('record-prev').addEventListener('click', (e) => {
+      e.currentTarget.blur();
+      navRecord(-1);
+    });
+    $('record-next').addEventListener('click', (e) => {
+      e.currentTarget.blur();
+      navRecord(1);
+    });
 
     document.addEventListener('keydown', scopeRecordKeys);
     const recordWrap = recordCanvas ? recordCanvas.closest('.result-wrap') : null;
@@ -1500,6 +1666,12 @@ import {
 
     $('gallery-btn').addEventListener('click', () => openGallery('right'));
     $('gallery-back').addEventListener('click', () => showScreen('booth', 'left'));
+    $('result-back').addEventListener('click', () => showScreen('booth', 'left'));
+    $('about-btn').addEventListener('click', () => {
+      screenBeforeAbout = currentScreen;
+      showScreen('about', 'up');
+    });
+    $('about-back').addEventListener('click', () => showScreen(screenBeforeAbout, 'down'));
     document.querySelectorAll('[data-screen-link]').forEach((a) =>
       a.addEventListener('click', (e) => {
         e.preventDefault();
@@ -1524,6 +1696,19 @@ import {
         updateThumbnails();
       });
     }
+
+    // Suspend camera when the tab is hidden, recover when it comes back.
+    document.addEventListener('visibilitychange', () => {
+      if (document.visibilityState === 'hidden') {
+        suspendCamera();
+      } else {
+        recoverCamera();
+      }
+    });
+    window.addEventListener('pagehide', suspendCamera);
+    window.addEventListener('pageshow', () => {
+      if (cameraWanted) setTimeout(() => recoverCamera(), 120);
+    });
 
     buildDots();
   }

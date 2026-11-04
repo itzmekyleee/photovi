@@ -1,80 +1,120 @@
 # Photovi
 
-A client-side photobooth web app for taking multi-shot photo strips right in your browser. Snap, style, and export your strips as PNG/JPG or share them — everything stays local, no uploads required.
+A client-side photobooth web app for taking multi-shot photo strips right in your browser. Snap, style, save, and export your strips as PNG/JPG or share them — everything stays local, no uploads required.
 
 ## Features
 
-- **Multi-shot photobooth**: Capture sequences of photos with customizable shot counts and layouts
-- **Live preview**: Real-time camera view with mirror toggles, filters, torch support, and device selection
-- **Strip layouts**: Choose from different frame orientations (landscape/portrait) and layouts for how shots are arranged
-- **Custom theming**: Pick accent/backdrop colors, titles, subtitles, and themes to style your strip
-- **Stickers & frames**: Add decorative stickers and frame styles to personalize your strips
-- **Export & share**: Download as PNG or JPG, copy to clipboard, share natively (where supported), or export as GIF
-- **Offline-first PWA**: Installable as a progressive web app with a web app manifest and icons
-- **Local storage**: Your strips are saved in your browser's local storage (no server required)
-- **Sound & UI polish**: Toggleable sound effects, animated countdowns, and a clean responsive UI with light/dark theme support
+- **Multi-shot photobooth**: Capture sequences with Strip, 2×2, 3×3, and Single layouts, plus a custom Strip count from 2 to 12 shots
+- **Live preview**: Real-time camera view with camera flip, mirror toggle, torch support where available, and Auto/HD/Max resolution
+- **Orientation options**: Portrait and landscape strip formats
+- **Filters**: Original, Noir, Vintage, Cool, and Flash, applied live before capture
+- **Custom styling**: Five themes, editable title and subtitle, accent color, and backdrop color
+- **Frame editing**: Retake a frame, move frames left or right, remove a frame, retake all, or start a new session
+- **Stickers**: Add stickers to individual frames, resize them, drag them, remove one, or clear all
+- **Export and share**: Download as PNG or JPG, copy to the clipboard, share natively where supported, or export a boomerang GIF
+- **Local gallery**: Completed strips are saved in IndexedDB and can be filtered, reopened, exported, or deleted
+- **Saved settings**: Style, mute, UI theme, and strip counter persist in `localStorage`
+- **Sound and UI polish**: Countdown beeps, shutter sound, mute toggle, light/dark UI theme, responsive layout, and confetti
+- **Web app manifest**: Included manifest and icons for install metadata. Offline caching/service worker support is not implemented yet.
 
 ## Tech Stack
 
-- **Vanilla HTML/CSS/JS**: No build step required, runs directly in the browser
-- **HTML5 APIs**: Camera access (`getUserMedia`), Canvas for rendering, Web Share API, Clipboard API
-- **PWA**: Web App Manifest + SVG/PNG icons (generated from source SVGs)
-- **Icons**: SVG sprite system for UI icons
-- **LocalStorage**: Persists created strips in the gallery
+- **Vanilla HTML/CSS/JS**: No build step or framework required
+- **Browser APIs**: Camera access (`getUserMedia`), Canvas for preview/filters/composition, Web Audio for countdown and shutter sounds, Web Share for native sharing, Clipboard for copying, and IndexedDB for the gallery
+- **PWA manifest**: Web app manifest and generated PNG icons
+- **Icons and stickers**: SVG sprite system plus SVG sticker assets
+- **Local storage**: `localStorage` for settings and IndexedDB for saved strips
 
 ## Getting Started
 
 ### Prerequisites
 
-- A modern browser with camera access support (Chrome, Firefox, Safari, Edge)
-- HTTPS or `localhost` to access the camera (required by `getUserMedia`)
+- A modern browser with camera access support (Chrome, Edge, Firefox, or Safari)
+- A working camera and audio output
+- Node.js 18 or newer (includes `npx`)
+- For phone testing over the local network: Chrome with the insecure-origin flag configured as described below
 
 ### Running Locally
 
-1. Clone or download this repository
-2. Serve the files with a local HTTP server (required for camera access and PWA features)
+1. Clone or download this repository.
 
-```bash
-# Using Python
-python3 -m http.server 8000
+2. Open a terminal in the project root and run:
 
-# Using Node.js (http-server)
-npx http-server -p 8000
+   ```bash
+   npx serve .
+   ```
 
-# Using PHP
-php -S localhost:8000
-```
+   `npx` will ask to install the `serve` package the first time. Accept it.
 
-3. Open `http://localhost:8000` in your browser
-4. Grant camera permissions when prompted
+3. The terminal prints a **Local** and a **Network** address. For example:
+
+   ```text
+   - Local:    http://localhost:3000
+   - Network:  http://192.168.1.25:3000
+   ```
+
+4. On the same computer, open the **Local** address (`http://localhost:3000`) and click **Enable camera** when the page loads.
+
+### Running on a Phone
+
+Chrome treats `localhost` as secure, but a plain `http://192.168.x.x` address is not. To allow camera access on a phone over your local network:
+
+1. Run `npx serve .` on the computer and keep the terminal open.
+2. Make sure the phone and the computer are on the same Wi-Fi network.
+3. On the phone, open Chrome and go to:when i vie each photo
+
+   ```text
+   chrome://flags/#unsafely-treat-insecure-origin-as-secure
+   ```
+
+4. Set the flag to **Enabled** and paste the **Network** address printed by `npx serve .` (for example, `http://192.168.1.25:3000`) into the origin field.
+5. Tap **Relaunch**.
+6. Open that same Network address in Chrome and allow camera access when prompted.
+
+> This flag is only for local testing. A deployed version should be served over HTTPS. If the phone cannot reach the address, check that both devices are on the same network and that the firewall allows the `serve` port.
 
 ## Usage
 
-1. **Setup**: Select camera, resolution, orientation, layout, and number of shots in the Capture panel
-2. **Style**: Customize your strip with themes, colors, title, subtitle, stickers, and frames in the Style panel
-3. **Capture**: Click "Start session" to begin - you'll get a countdown before each shot
-4. **Review**: After all shots are taken, your strip will be rendered on the Results screen
-5. **Export/Share**: Download as PNG/JPG, copy to clipboard, share, or save to your gallery
-6. **Gallery**: Access saved strips via the "Your strips" button in the top bar
+1. **Enable the camera**: Open the app and click **Enable camera**, then allow access in the browser prompt.
+2. **Set up the capture**: In the **Capture** tab, choose the orientation, layout, and shot count. Select a filter, resolution, and optionally flip the camera, mirror the preview, or turn on the torch.
+3. **Style the strip**: In the **Style** tab, choose a theme, edit the title and subtitle, and pick the accent and backdrop colors.
+4. **Capture**: Click **Start session**. A countdown, flash, and shutter sound run before each shot.
+5. **Review and edit**: On the results screen, select a frame to retake, move, or remove it. You can also add stickers, retake all, or start a new session.
+6. **Export**: Download the strip as PNG or JPG, copy it, share it through the browser/device share sheet, or export a GIF.
+7. **Gallery**: Click **Your strips** in the top bar to view saved strips. Filter by layout or orientation, open a strip, export it, or delete it.
 
 ## Project Structure
 
-```
+```text
 photovi/
 ├── assets/
-│   ├── icons/          # PWA icons (PNG) + UI icon sprite + app-icon source
-│   ├── stickers/       # Sticker SVG assets
-│   ├── photovi_logo.svg
-│   └── photovi_logo_foreground.svg
+│   ├── icons/              # PWA icons (PNG), UI icon sprite, app-icon source
+│   ├── stickers/           # Sticker SVG assets
+│   └── photovi_logo.svg
+├── docs/
+│   ├── images/             # Documentation images
+│   ├── design-portfolio.md
+│   ├── project-brief.md
+│   └── srs.md
 ├── js/
-│   └── app.js          # Main application logic
+│   ├── app.js              # Main application logic and UI wiring
+│   ├── audio.js            # Web Audio countdown/shutter sounds
+│   ├── camera.js           # Camera access, constraints, and canvas helpers
+│   ├── capture.js          # Countdown and flash primitives
+│   ├── composer.js         # Strip geometry and canvas composition
+│   ├── config.js           # Filters, layouts, orientations, themes, resolutions
+│   ├── gallery.js          # IndexedDB gallery storage
+│   ├── share.js            # PNG/JPG export, clipboard, Web Share, GIF
+│   └── stickers.js         # Sticker definitions and image handling
 ├── tools/
-│   └── generate-icons.py  # Generates PNG icons from SVG sources
-├── vendor/             # Third-party dependencies (e.g., gif.js)
-├── index.html          # Main HTML structure
-├── style.css           # Styles and theming
-├── manifest.webmanifest # PWA manifest
-└── USE_CASE.md         # Use case documentation
+│   └── generate-icons.py   # Generates PNG icons from SVG sources
+├── vendor/                 # Third-party dependencies (confetti, gif.js)
+├── index.html              # Main HTML structure
+├── style.css               # Styles and theming
+├── manifest.webmanifest    # PWA manifest
+├── test-plan.md            # Test plan and test cases
+├── USE_CASE.md             # Use case documentation
+└── README.md
 ```
 
 ## Assets
@@ -90,15 +130,31 @@ python3 tools/generate-icons.py
 ## Browser Compatibility
 
 Photovi works in modern browsers that support:
-- `getUserMedia` (camera access)
-- Canvas 2D
-- Web Share API (for native sharing)
-- Clipboard API (for copy-to-clipboard)
-- CSS backdrop-filter and modern CSS features
+
+- `getUserMedia` for camera access
+- Canvas 2D for preview, filters, and strip composition
+- Web Audio API for sound effects
+- IndexedDB for the local gallery
+
+Optional features depend on the browser and device:
+
+- Web Share API for native sharing
+- Clipboard API for image copying
+- GIF worker support for animated GIF export
+- Torch capability on the camera track
+
+When an optional feature is unavailable, the app hides the control or shows a clear message instead of crashing.
 
 ## Privacy
 
-Everything runs entirely in your browser. No photos, data, or settings are sent to any server. Strips are stored locally in your browser's localStorage.
+Everything runs in your browser. No photos or session data are uploaded to a server.
+
+- Captured photos are processed locally.
+- Completed strips are saved locally in IndexedDB.
+- Style, mute, UI theme, and strip counter settings are saved in `localStorage`.
+- PHOTOVI does not create accounts, require login, or use tracking cookies.
+- You can remove saved strips and settings by clearing this site's data in your browser.
+- The page loads fonts from Google Fonts; no photo or session data is sent with that request.
 
 ## License
 
