@@ -58,20 +58,37 @@ import {
         bg: state.bg,
         title: state.title,
         subtitle: state.subtitle,
+        filterId: state.filter.id,
+        orientation: state.orientation,
+        layoutId: state.layout.id,
+        shots: state.shots,
+        customActive: state.customActive,
+        customShots: state.customShots,
+        res: state.res,
+        mirror: state.mirror,
       }),
     );
   }
 
   const saved = loadStyle();
   const baseTheme = THEMES.find((t) => t.id === saved.themeId) || THEMES[0];
+  const baseLayout = LAYOUTS.find((l) => l.id === saved.layoutId) || LAYOUTS[0];
+  const savedShots = Number(saved.shots);
+  const validShots = Number.isInteger(savedShots) && savedShots >= 1 && savedShots <= 12;
+  const savedCustom = saved.customActive === true && baseLayout.id === 'strip';
+  const savedCount = validShots
+    ? (savedCustom || baseLayout.shots.includes(savedShots)
+        ? savedShots
+        : baseLayout.shots[0])
+    : baseLayout.shots[0];
 
   const state = {
-    filter: FILTERS[0],
-    orientation: 'landscape',
-    layout: LAYOUTS[0],
-    shots: LAYOUTS[0].shots[0],
-    res: 'auto',
-    mirror: true,
+    filter: FILTERS.find((f) => f.id === saved.filterId) || FILTERS[0],
+    orientation: ORIENTATIONS[saved.orientation] ? saved.orientation : 'landscape',
+    layout: baseLayout,
+    shots: savedCount,
+    res: RES_OPTIONS.some((r) => r.id === saved.res) ? saved.res : 'auto',
+    mirror: saved.mirror !== false,
     themeId: baseTheme.id,
     accent: saved.accent || baseTheme.accent,
     bg: saved.bg || baseTheme.bg,
@@ -87,8 +104,8 @@ import {
     recordIndex: 0,
     galleryFilter: 'all',
     galleryPages: {},
-    customShots: 6,
-    customActive: false,
+    customShots: savedCustom ? savedCount : 6,
+    customActive: savedCustom,
     liveInterval: null,
     renderToken: 0,
   };
@@ -111,6 +128,7 @@ import {
   const resultCanvas = $('result-canvas');
   const recordCanvas = $('record-canvas');
   const toastEl = $('toast');
+  const stripError = $('strip-error');
   const muteBtn = $('mute-btn');
   const muteGlyph = $('mute-glyph');
   const themeBtn = $('theme-btn');
@@ -177,6 +195,39 @@ import {
     toastEl.classList.add('show');
     clearTimeout(toastTimer);
     toastTimer = setTimeout(() => toastEl.classList.remove('show'), 2400);
+  }
+
+  // ---------- Filter fallback ----------
+  // Filters depend on CanvasRenderingContext2D.filter. When a browser cannot
+  // apply one, fall back to the original feed and explain it once per filter.
+  const failedFilters = new Set();
+
+  function syncFilterChips() {
+    [...$('filter-row').children].forEach((c) =>
+      c.classList.toggle('active', c.dataset.filter === state.filter.id));
+  }
+
+  function applyFilter(ctx, filter, report = true) {
+    const wanted = filter && filter.css ? filter.css : 'none';
+    const supported = 'filter' in ctx;
+    if (supported) ctx.filter = wanted;
+    const applied = supported
+      && (wanted === 'none' || (ctx.filter && ctx.filter !== 'none'));
+    if (applied) {
+      if (report) failedFilters.delete(filter.id);
+      return true;
+    }
+    if (supported) ctx.filter = 'none';
+    if (report && !failedFilters.has(filter.id)) {
+      failedFilters.add(filter.id);
+      toast(`"${filter.label}" is not available here. Showing the original view.`, true);
+      if (state.filter.id === filter.id) {
+        state.filter = FILTERS[0];
+        syncFilterChips();
+        saveStyle();
+      }
+    }
+    return false;
   }
 
   function confirmDialog({ title, message, confirmText: okLabel = 'Confirm' }) {
@@ -295,6 +346,7 @@ import {
         state.shots = n;
         buildShotChips();
         buildDots();
+        saveStyle();
       });
       row.appendChild(btn);
     });
@@ -308,6 +360,7 @@ import {
         state.shots = state.customShots || 6;
         buildShotChips();
         buildDots();
+        saveStyle();
       });
       row.appendChild(btn);
     }
@@ -330,6 +383,7 @@ import {
       state.shots = n;
       buildShotChips();
       buildDots();
+      saveStyle();
     });
     $('shot-plus').addEventListener('click', () => {
       if (state.sessionRunning) return;
@@ -339,6 +393,7 @@ import {
       state.shots = n;
       buildShotChips();
       buildDots();
+      saveStyle();
     });
   }
 
@@ -359,8 +414,9 @@ import {
       chip.addEventListener('click', () => {
         if (state.sessionRunning) return;
         state.filter = f;
-        [...row.children].forEach((c) => c.classList.toggle('active', c.dataset.filter === f.id));
+        syncFilterChips();
         updateThumbnails();
+        saveStyle();
       });
       row.appendChild(chip);
     });
@@ -382,6 +438,7 @@ import {
         buildShotChips();
         buildDots();
         syncStyleToPanel();
+        saveStyle();
       });
       row.appendChild(btn);
     });
@@ -399,6 +456,7 @@ import {
         state.orientation = o.id;
         buildOrientationChips();
         applyOrientationClass();
+        saveStyle();
       });
       row.appendChild(btn);
     });
@@ -452,6 +510,7 @@ import {
         if (state.sessionRunning) return;
         state.res = it.id;
         camera.resolution = it.id;
+        saveStyle();
         buildResChips();
         if (camera.isRunning()) {
           try {
@@ -465,6 +524,13 @@ import {
         }
       },
     });
+  }
+
+  function syncMirrorUI() {
+    const btn = $('mirror-toggle');
+    const label = `Mirror: ${state.mirror ? 'on' : 'off'}`;
+    btn.textContent = label;
+    btn.setAttribute('aria-label', `Mirror preview is ${state.mirror ? 'on' : 'off'}`);
   }
 
   function syncStyleToPanel() {
@@ -498,7 +564,7 @@ import {
     if (video.readyState >= 2) {
       const dpr = getDpr();
       liveCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      liveCtx.filter = state.filter.css;
+      applyFilter(liveCtx, state.filter);
       drawCover(liveCtx, video, liveCanvas.width / dpr, liveCanvas.height / dpr, state.mirror);
     }
     requestAnimationFrame(liveLoop);
@@ -509,7 +575,7 @@ import {
     [...$('filter-row').children].forEach((chip, i) => {
       const thumb = chip.querySelector('canvas');
       const tctx = thumb.getContext('2d');
-      tctx.filter = FILTERS[i].css;
+      applyFilter(tctx, FILTERS[i], false);
       const vw = video.videoWidth;
       const vh = video.videoHeight;
       const side = Math.min(vw, vh);
@@ -633,7 +699,8 @@ import {
 
   function toggleMirror() {
     state.mirror = !state.mirror;
-    $('mirror-toggle').textContent = `Mirror: ${state.mirror ? 'on' : 'off'}`;
+    syncMirrorUI();
+    saveStyle();
   }
 
   // ---------- Capturing ----------
@@ -641,7 +708,7 @@ import {
     const aspect = ORIENTATIONS[state.orientation].aspect;
     sizeCaptureCanvas(captureCanvas, video.videoWidth, video.videoHeight, aspect);
     captureCtx.setTransform(1, 0, 0, 1, 0, 0);
-    captureCtx.filter = state.filter.css;
+    applyFilter(captureCtx, state.filter);
     drawCover(captureCtx, video, captureCanvas.width, captureCanvas.height, state.mirror);
     state.frames[i] = captureCanvas.toDataURL('image/jpeg', 0.92);
   }
@@ -658,23 +725,29 @@ import {
       return;
     }
     liveStripWrap.classList.remove('hidden');
-    const canvas = await composeStrip({
-      width: 150,
-      frames: state.frames,
-      layout: layoutById(state.layout.id),
-      orientation: ORIENTATIONS[state.orientation],
-      theme: theme(),
-      title: state.title,
-      subtitle: state.subtitle,
-      stickerMap: state.stickerMap,
-      stripNumber: state.stripNumber || '',
-      dateLabel: '',
-    });
-    adoptCanvas(liveStrip, canvas);
+    try {
+      const canvas = await composeStrip({
+        width: 150,
+        frames: state.frames,
+        layout: layoutById(state.layout.id),
+        orientation: ORIENTATIONS[state.orientation],
+        theme: theme(),
+        title: state.title,
+        subtitle: state.subtitle,
+        stickerMap: state.stickerMap,
+        stripNumber: state.stripNumber || '',
+        dateLabel: '',
+      });
+      adoptCanvas(liveStrip, canvas);
+    } catch {
+      // The live preview is a convenience; it must never abort a session.
+      liveStripWrap.classList.add('hidden');
+    }
   }
 
   async function startSession() {
     if (!camera.isRunning() || state.sessionRunning) return;
+    clearStripError();
     state.sessionRunning = true;
     startBtn.disabled = true;
     state.frames = new Array(state.shots).fill(null);
@@ -724,21 +797,43 @@ import {
   }
 
   // ---------- Composition (token-guarded) ----------
+  function showStripError() {
+    stripError.classList.remove('hidden');
+    resultCanvas.classList.add('hidden');
+  }
+
+  function clearStripError() {
+    stripError.classList.add('hidden');
+    resultCanvas.classList.remove('hidden');
+  }
+
   async function composeResult() {
     const token = ++state.renderToken;
-    const canvas = await composeStrip({
-      width: EXPORT_WIDTH[state.orientation],
-      frames: state.frames,
-      layout: layoutById(state.layout.id),
-      orientation: ORIENTATIONS[state.orientation],
-      theme: theme(),
-      title: state.title,
-      subtitle: state.subtitle,
-      stickerMap: state.stickerMap,
-      stripNumber: state.stripNumber || null,
-    });
-    if (token !== state.renderToken) return;
-    adoptCanvas(resultCanvas, canvas);
+    try {
+      if (!state.frames.length || state.frames.some((f) => !f)) {
+        throw new Error('Missing photos');
+      }
+      const canvas = await composeStrip({
+        width: EXPORT_WIDTH[state.orientation],
+        frames: state.frames,
+        layout: layoutById(state.layout.id),
+        orientation: ORIENTATIONS[state.orientation],
+        theme: theme(),
+        title: state.title,
+        subtitle: state.subtitle,
+        stickerMap: state.stickerMap,
+        stripNumber: state.stripNumber || null,
+      });
+      if (token !== state.renderToken) return;
+      if (!canvas || !canvas.width || !canvas.height) {
+        throw new Error('Empty strip');
+      }
+      adoptCanvas(resultCanvas, canvas);
+      clearStripError();
+    } catch (err) {
+      if (token !== state.renderToken) return;
+      showStripError();
+    }
   }
 
   // ---------- Session editing ----------
@@ -1569,6 +1664,8 @@ import {
   // ---------- Init ----------
   function init() {
     syncDpr();
+    camera.resolution = state.res;
+    syncMirrorUI();
     buildOrientationChips();
     applyOrientationClass();
     buildLayoutChips();
@@ -1600,6 +1697,7 @@ import {
     $('torch-btn').addEventListener('click', toggleTorch);
     $('mirror-toggle').addEventListener('click', toggleMirror);
 
+    $('strip-retry').addEventListener('click', composeResult);
     $('retake-all').addEventListener('click', () => {
       flushPersist();
       if (state.frames.length) {
@@ -1609,6 +1707,7 @@ import {
     });
     $('new-session').addEventListener('click', () => {
       flushPersist();
+      clearStripError();
       renderLiveStrip();
       showScreen('booth', 'right');
       buildDots();

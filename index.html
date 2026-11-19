@@ -292,6 +292,12 @@
           <div class="result-main">
             <div class="result-wrap">
               <canvas id="result-canvas"></canvas>
+              <div class="strip-error hidden" id="strip-error" role="alert">
+                <div class="strip-error-icon" aria-hidden="true">⚠️</div>
+                <p class="strip-error-title">Could not build your strip</p>
+                <p class="strip-error-text">Something went wrong while putting your photos together. Your photos are still here — try again.</p>
+                <button class="btn btn-primary" id="strip-retry" type="button">Try again</button>
+              </div>
             </div>
             <div class="action-block">
               <span class="control-label">Save or share</span>
@@ -449,9 +455,12 @@
                 <h3 class="about-card-title">How AI helped</h3>
               </div>
               <p>
-                We used AI tools to help write code, fix bugs, and write these
-                notes. We checked and tested everything before adding it to
-                Photovi.
+                We wrote most of Photovi's code by hand. AI helped draft part
+                of it and fix bugs, and we reviewed and tested every change
+                before adding it. AI also helped organize and proofread these
+                notes and polish the wording. No AI was used to make the
+                images, icons, or sounds — those are original work by the
+                group.
               </p>
             </section>
 

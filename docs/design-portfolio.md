@@ -25,10 +25,10 @@
 | Project title | PHOTOVI |
 | Group | Fantastic4 |
 | Members | Lawrence Brian Dejan, Neoh Del Prado, Juliamay Nina Estrada, Kyle Tristan Turno |
-| Submitted by | |
-| Submission date | [MM/DD/2026] |
+| Submitted by | Fantastic4 |
+| Submission date | 11/19/2026 |
 | Concept statement | PHOTOVI is a browser-based digital photo booth that lets anyone preview filters live, take a countdown-timed series of photos, and download a printed-style photo strip with no install, login, or upload. |
-| Primary audience | [CONFIRM against Part 1] Students and young adults using a phone or laptop who want a quick, playful photo-booth experience. |
+| Primary audience | Young adults and student groups roughly ages 15–25 who want a fun, shareable group photo experience during casual social gatherings (house parties, dorm hangouts, small celebrations), mainly on a phone. |
 | Primary user goal | Create a styled photo strip and save it to their device in one short session. |
 
 **Summary from the approved Part 1 direction**
@@ -54,24 +54,24 @@
 | C05 | Live camera preview | Main focus of the booth | Booth | video / Canvas | Device camera | ready |
 | C06 | Filter thumbnails | Real-time filter choice (3.1.2) | Booth, below preview | PNG thumbnails | Original (group) | ready |
 | C07 | Shot-count selector | Strip size (3.1.3) | Booth | Toggle buttons | Group | ready |
-| C08 | Step instructions (Filter, Shots, Start) | On-screen help (3.8) | Booth | Text | Group | planned |
+| C08 | Step instructions (Filter, Shots, Start) | On-screen help (3.8) | Booth | Text | Group | ready |
 | C09 | Start button | Begin session | Booth | Button | Group | ready |
 | C10 | Countdown numerals (3-2-1) | Visual capture cue (3.1.4) | Capture overlay | CSS / text | Original | ready |
 | C11 | Shot progress ("Photo 2 of 4") | Status feedback | Capture | Text | Group | ready |
 | C12 | Countdown beep | Audio cue | Capture | WAV (Web Audio) | Original (synth or recorded) | ready |
-| C13 | Shutter sound | Capture feedback (3.1.5) | Capture | WAV / MP3 | Original | planned |
-| C14 | Flash animation | Visual capture feedback | Capture overlay | CSS animation | Original | planned |
+| C13 | Shutter sound | Capture feedback (3.1.5) | Capture | Web Audio (runtime) | Original | ready |
+| C14 | Flash animation | Visual capture feedback | Capture overlay | CSS animation | Original | ready |
 | C15 | Cancel button | Exit mid-session | Capture | Button | Group | ready |
 | C16 | Photo strip with border and other design | Final output (3.1.6) | Results | Canvas to PNG | Generated at runtime | ready |
 | C17 | Download button | Primary action (3.1.7) | Results | Button | Group | ready |
 | C18 | Retake button | Secondary action | Results | Button | Group | ready |
 | C19 | "Strip saved" confirmation | Success feedback | Results | Text / toast | Group | ready |
 | C20 | Permission-denied message and steps | Error recovery (3.1.8) | Error screen | Text + icon | Group | ready |
-| C21 | No camera / unsupported browser message | Error recovery | Error screen | Text + icon | Group | planned |
-| C22 | Filter-failed message | Error recovery (3.1.9) | Toast on Booth | Text | Group | planned |
-| C23 | Strip-generation failed message + Try again | Error recovery | Results | Text | Group | planned |
-| C24 | Student-project notice, credits, attributions | SRS 3.12 | Footer | Text | Group | planned |
-| C25 | Mute / sound indicator | Audio state feedback | Booth, Capture | SVG icon | Original | planned |
+| C21 | No camera / unsupported browser message | Error recovery | Error screen | Text + icon | Group | ready |
+| C22 | Filter-failed message | Error recovery (3.1.9) | Toast on Booth | Text | Group | ready |
+| C23 | Strip-generation failed message + Try again | Error recovery | Results | Text | Group | ready |
+| C24 | Student-project notice, credits, attributions | SRS 3.12 | About section / footer | Text | Group | ready |
+| C25 | Mute / sound indicator | Audio state feedback | Booth, Capture | SVG icon | Original | ready |
 
 ### 2.2 Information Structure
 
@@ -162,8 +162,8 @@ Start → Landing page → "Start session?" (NO → Exit page → End; YES → B
 
 | Use | Font | Size | Notes |
 |-----|------|------|-------|
-| Headings, buttons, countdown | Inter / Plus Jakarta Sans | 16px – 20px (Bold) | Easy to read headers and key actions |
-| Body, instructions, messages | Inter / Plus Jakarta Sans | 12px 14px (Regular) | Help messages and small hints |
+| Headings, buttons, countdown | Space Grotesk | 16px – 20px (Bold) | Easy to read headers and key actions |
+| Body, instructions, messages | Inter | 12px 14px (Regular) | Help messages and small hints |
 | Fallback | System UI | Standard | Default screen font |
 
 *(In the original PDF, each of these three rows appears repeated three times across the table columns because of the table layout. The content is the same as shown above.)*
@@ -223,12 +223,12 @@ Start → Landing page → "Start session?" (NO → Exit page → End; YES → B
 | AP01 | PHOTOVI logo (brand identity) | Original, group | logo.fig / .svg | SVG | 200x48 px, under 5 KB | Alt text: PHOTOVI logo | ready |
 | AP02 | Landing illustration (photo strip) | Original | landing-illustration.fig | SVG | 320x320 viewBox, under 15 KB | Descriptive alt text, or decorative | ready |
 | AP03 | Filter thumbnails | Original sample photo with filters | filters.psd / Figma | WebP or PNG | 72x72 px (144 px at 2x), each under 10 KB | Label with filter name | ready |
-| AP04 | Icon set (mute, lock, warning) | [Original or open license: record source and license] | .svg | Inline SVG | 24x24 px | aria-label on each | ready |
-| AP05 | Countdown beep | Original, synthesized or recorded | beep.aup3 (Audacity) | WAV or MP3 | About 0.2 s, under 20 KB | Visual 3-2-1 numerals | ready |
-| AP06 | Shutter sound | Original recording or CC0 (record source, URL, license) | shutter.aup3 | MP3 / WAV | About 0.3 s, under 30 KB | Visual flash plus Photo taken status text | ready |
-| AP07 | Flash animation | Original CSS | style.css | CSS | 150 ms | Off under reduced motion; countdown number remains | planned |
+| AP04 | Icon set (mute, lock, warning) | Original, drawn by the group | .svg | Inline SVG / SVG sprite | 24x24 px | aria-label on each | ready |
+| AP05 | Countdown beep | Original, synthesized in code with the Web Audio API | js/audio.js | Runtime audio | About 0.1 s | Visual 3-2-1 numerals | ready |
+| AP06 | Shutter sound | Original, synthesized in code with the Web Audio API | js/audio.js | Runtime audio | About 0.1 s | Visual flash plus Photo taken status text | ready |
+| AP07 | Flash animation | Original CSS | style.css | CSS | 350 ms | Off under reduced motion; countdown number remains | ready |
 | AP08 | Countdown number pulse | Original CSS | style.css | CSS | 1 s per number | Static numerals under reduced motion | ready |
-| AP09 | Photo-strip template (border, spacing, date area) | Original, drawn in Canvas code | strip.js | PNG (runtime export) | e.g. 600x1800 px | File name example: photovi-strip-DATE.png | planned |
+| AP09 | Photo-strip template (border, spacing, date area) | Original, drawn in Canvas code | js/composer.js | PNG (runtime export) | e.g. 600x1800 px | File name example: photovi-strip-DATE.png | ready |
 
 **Optimization evidence to collect**
 
@@ -237,7 +237,7 @@ Start → Landing page → "Start session?" (NO → Exit page → End; YES → B
 
 **Licensing and consent records**
 
-1. Record for every external asset: source, URL, license, and date accessed.
+1. External assets, sources, URLs, licenses, and access dates are recorded in `ATTRIBUTION.md` at the repository root and in the table in §9.1 below.
 2. Anyone appearing in a sample photo or demo video needs a written or recorded consent note.
 3. No generative AI for images, audio, or video
 
@@ -281,10 +281,10 @@ The Individual Contribution Record aims to contribute for the success of the pro
 | Tool | draw.io | Apache 2.0 | Primary user flow diagram |
 | Tool | GitHub and Google Drive | Free account terms | Version control and file sharing |
 | Course material | Interactive Media Development course materials and the approved Part 1 SRS | Course use / own group work | Requirements (SRS 3.1. to 3.12) and the portfolio template |
-| Fonts | Google Fonts | N/A | Headings, buttons, countdown, and body text |
+| Fonts | Google Fonts: Inter and Space Grotesk | SIL Open Font License 1.1 | Body text, headings, buttons, countdown, and wordmark |
 | Icons | Original, drawn by the group | Original | Mute, lock, and warning icons |
-| Audio | Countdown beep: original | Original | AP05 and AP06 |
-| Libraries | None. The project uses only HTML5, CSS3, and vanilla JavaScript | N/A | N/A |
+| Audio | Countdown beep and shutter: original, synthesized in `js/audio.js` | Original | AP05 and AP06 |
+| Libraries | gif.js 0.2.0 and canvas-confetti 1.9.3 (both in `vendor/`) | MIT / ISC — see `ATTRIBUTION.md` | GIF export and celebration effect |
 | Design reference | Timezone photobooth | Reference only, no assets copied | Layout and flow inspiration |
 
 ### 9.2 Consent and release records
@@ -298,4 +298,10 @@ The Individual Contribution Record aims to contribute for the success of the pro
 
 No generative AI was used to create any images, illustrations, icons, audio, or video for PHOTOVI. All media assets, wireframes, and design decisions are original work by the Fantastic4 group.
 
-Generative AI (Claude) was used only to help organize and proofread the text in this portfolio. The group reviewed and edited all AI-assisted content to make sure it is accurate and reflects our actual sources and work.
+Generative AI (Claude) was used as an assistant, not as the main author. The majority of the code was written manually by the team; AI helped draft part of the code and fix bugs. The group reviewed and tested every AI-assisted change before adding it to PHOTOVI. AI also helped organize, proofread, and polish the wording of this portfolio and the project notes, and the group reviewed and edited all AI-assisted text so it is accurate and reflects our actual sources and work.
+
+### 9.4 Repository attribution and license log
+
+The current record of bundled third-party libraries, font licenses, consent
+records, and license texts is kept in `ATTRIBUTION.md` at the repository root.
+The terms for Photovi's own code and documentation are in `LICENSE`.

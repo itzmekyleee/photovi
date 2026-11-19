@@ -172,4 +172,6 @@ The following sources and references informed the framing of this project:
 
 **Generative AI disclosure:**
 
-Generative AI was used to help revise sentence structure, grammar, and clarity in this document. The project decisions, audience details, scope, risks, and criteria are the team's ideas, based on the team's PHOTOVI proposal and SRS; AI was used only to help polish the wording in creating some of the content.
+Generative AI was used as an assistant, not as the main author. The majority of PHOTOVI's code was written manually by the team; AI helped draft part of the code and fix bugs, and every AI-assisted change was reviewed and tested before being added. AI also helped organize, proofread, and polish the wording of this document and the project notes. The project decisions, audience details, scope, risks, and criteria are the team's ideas, based on the team's PHOTOVI proposal and SRS. No generative AI was used to create images, illustrations, icons, audio, or video for PHOTOVI.
+
+An updated attribution and license log is maintained in `ATTRIBUTION.md` at the repository root; it records the bundled third-party libraries, font licenses, and other sources, and points to `LICENSE` for Photovi's own terms.

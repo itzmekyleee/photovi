@@ -2,6 +2,14 @@
 
 A client-side photobooth web app for taking multi-shot photo strips right in your browser. Snap, style, save, and export your strips as PNG/JPG or share them — everything stays local, no uploads required.
 
+## Intended Audience
+
+Photovi is made for young adults and student groups (roughly ages 15–25) who want a fun, shareable group photo experience during casual social gatherings — house parties, dorm hangouts, or small celebrations. It is designed primarily for a phone shared or propped up during a session, but it also works on tablets and laptops with a camera. No technical or photo-editing experience is needed: just a browser and permission to use the camera.
+
+## Primary Task
+
+Capture a short series of photos with a live filter and a guided countdown, then compose them into one styled photo strip that can be saved or shared — all in a single browser session, with no install, account, or upload.
+
 ## Features
 
 - **Multi-shot photobooth**: Capture sequences with Strip, 2×2, 3×3, and Single layouts, plus a custom Strip count from 2 to 12 shots
@@ -13,8 +21,9 @@ A client-side photobooth web app for taking multi-shot photo strips right in you
 - **Stickers**: Add stickers to individual frames, resize them, drag them, remove one, or clear all
 - **Export and share**: Download as PNG or JPG, copy to the clipboard, share natively where supported, or export a boomerang GIF
 - **Local gallery**: Completed strips are saved in IndexedDB and can be filtered, reopened, exported, or deleted
-- **Saved settings**: Style, mute, UI theme, and strip counter persist in `localStorage`
+- **Saved settings**: Style, capture setup (filter, layout, shot count, orientation, resolution, mirror), mute, UI theme, and strip counter persist in `localStorage`
 - **Sound and UI polish**: Countdown beeps, shutter sound, mute toggle, light/dark UI theme, responsive layout, and confetti
+- **Clear error handling**: Friendly messages for camera problems and filters unsupported by the browser, plus a strip-generation error with a Try again button
 - **Web app manifest**: Included manifest and icons for install metadata. Offline caching/service worker support is not implemented yet.
 
 ## Tech Stack
@@ -61,7 +70,7 @@ Chrome treats `localhost` as secure, but a plain `http://192.168.x.x` address is
 
 1. Run `npx serve .` on the computer and keep the terminal open.
 2. Make sure the phone and the computer are on the same Wi-Fi network.
-3. On the phone, open Chrome and go to:when i vie each photo
+3. On the phone, open Chrome and go to:
 
    ```text
    chrome://flags/#unsafely-treat-insecure-origin-as-secure
@@ -156,6 +165,17 @@ Everything runs in your browser. No photos or session data are uploaded to a ser
 - You can remove saved strips and settings by clearing this site's data in your browser.
 - The page loads fonts from Google Fonts; no photo or session data is sent with that request.
 
-## License
+## Team
 
-See the repository for license details.
+Photovi was built by **Fantastic4** for the Interactive Media Development course at COMTEQ Computer and Business College (2026–2027).
+
+| Member | Responsibilities |
+|--------|------------------|
+| Lawrence Brian Dejan | User flow, wireframes, and interface design |
+| Neoh Del Prado | Test cases for key features and edge cases |
+| Juliamay Nina Estrada | SRS and design portfolio; content inventory and information structure |
+| Kyle Tristan Turno | Lead developer — design, implementation, and technical direction |
+
+## License and attribution
+
+Photovi is a student project, not a commercial product. See [LICENSE](LICENSE) for the terms that apply to the project's own code and documentation, and [ATTRIBUTION.md](ATTRIBUTION.md) for third-party libraries, fonts, sources, consent records, and AI disclosure.

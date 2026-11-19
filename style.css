@@ -1547,6 +1547,37 @@ body::before {
     user-select: none;
 }
 
+.strip-error {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    padding: 32px;
+    text-align: center;
+    color: var(--text-2);
+    background: var(--glass-strong);
+    border-radius: var(--r-xl);
+}
+
+.strip-error-icon {
+    font-size: 32px;
+}
+
+.strip-error-title {
+    color: var(--text);
+    font-family: var(--font-display);
+    font-size: 18px;
+    font-weight: 700;
+}
+
+.strip-error-text {
+    max-width: 340px;
+    line-height: 1.6;
+}
+
 @keyframes stripIn {
     from {
         opacity: 0;
