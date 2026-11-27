@@ -14,6 +14,7 @@ import {
   syncDpr,
   getDpr,
   drawCover,
+  coverRegion,
   sizeCaptureCanvas,
 } from './camera.js';
 import { wait, runCountdown, flashOverlay } from './capture.js';
@@ -570,6 +571,7 @@ import {
     viewfinder.classList.toggle('viewfinder-portrait', state.orientation === 'portrait');
     viewfinder.classList.toggle('viewfinder-landscape', state.orientation === 'landscape');
     resizeLive();
+    updateThumbnails();
   }
 
   function resizeLive() {
@@ -599,14 +601,28 @@ import {
 
   function updateThumbnails() {
     if (!video.videoWidth) return;
+    const vw = video.videoWidth;
+    const vh = video.videoHeight;
+    // Crop a square from the same region the live view uses, so the filter
+    // preview shows the same framing as the main camera in either orientation.
+    const region = coverRegion(vw, vh, ORIENTATIONS[state.orientation].aspect);
+    const side = Math.min(region.sw, region.sh);
+    const sx = region.sx + (region.sw - side) / 2;
+    const sy = region.sy + (region.sh - side) / 2;
+
     [...$('filter-row').children].forEach((chip, i) => {
       const thumb = chip.querySelector('canvas');
       const tctx = thumb.getContext('2d');
+      tctx.setTransform(1, 0, 0, 1, 0, 0);
+      tctx.save();
       applyFilter(tctx, FILTERS[i], false);
-      const vw = video.videoWidth;
-      const vh = video.videoHeight;
-      const side = Math.min(vw, vh);
-      tctx.drawImage(video, (vw - side) / 2, (vh - side) / 2, side, side, 0, 0, 56, 56);
+      // Match the mirror setting of the live preview and captured frames.
+      if (state.mirror) {
+        tctx.translate(thumb.width, 0);
+        tctx.scale(-1, 1);
+      }
+      tctx.drawImage(video, sx, sy, side, side, 0, 0, thumb.width, thumb.height);
+      tctx.restore();
     });
   }
 
@@ -727,6 +743,7 @@ import {
   function toggleMirror() {
     state.mirror = !state.mirror;
     syncMirrorUI();
+    updateThumbnails();
     saveStyle();
   }
 
