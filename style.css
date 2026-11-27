@@ -2444,8 +2444,8 @@ body::before {
 #screen-about .about-hero {
     display: flex;
     flex-direction: column;
-    padding: 28px 26px 26px;
-    border: 1px solid rgba(255, 255, 255, 0.12);
+    padding: 30px 28px 28px;
+    border: 1px solid rgba(255, 255, 255, 0.13);
     border-radius: 26px;
     background: #1b1638;
     box-shadow: var(--sh-3), inset 3px 0 0 var(--accent);
@@ -2456,31 +2456,43 @@ body::before {
     align-self: flex-start;
     display: inline-flex;
     align-items: center;
-    padding: 5px 10px;
+    gap: 7px;
+    padding: 6px 11px;
     border-radius: var(--r-pill);
-    background: rgba(255, 255, 255, 0.1);
-    border: 1px solid rgba(255, 255, 255, 0.16);
-    color: #ded5ff;
-    font-size: 11.5px;
-    font-weight: 600;
+    background: rgba(255, 255, 255, 0.07);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    color: #cfc2ff;
+    font-size: 10.5px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
+#screen-about .about-badge::before {
+    content: '';
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--accent-2);
+    box-shadow: 0 0 0 3px rgba(139, 107, 255, 0.16);
 }
 
 #screen-about .about-hero-title {
-    margin: 22px 0 0;
+    margin: 24px 0 0;
     font-family: var(--font-display);
-    font-size: clamp(40px, 4.2vw, 56px);
+    font-size: clamp(42px, 4.6vw, 58px);
     font-weight: 700;
     line-height: 1;
-    letter-spacing: -0.05em;
+    letter-spacing: -0.055em;
     color: #fff;
 }
 
 #screen-about .about-lede {
-    margin: 14px 0 0;
-    color: rgba(255, 255, 255, 0.72);
-    font-size: 14px;
-    line-height: 1.6;
-    max-width: 38ch;
+    margin: 15px 0 0;
+    color: rgba(255, 255, 255, 0.76);
+    font-size: 14.5px;
+    line-height: 1.65;
+    max-width: 40ch;
 }
 
 #screen-about .about-steps {
@@ -2489,9 +2501,9 @@ body::before {
     display: flex;
     flex: 1;
     flex-direction: column;
-    margin-top: 24px;
-    padding-top: 20px;
-    border-top: 1px solid rgba(255, 255, 255, 0.14);
+    margin-top: 26px;
+    padding-top: 22px;
+    border-top: 1px solid rgba(255, 255, 255, 0.13);
 }
 
 #screen-about .about-steps::before {
@@ -2501,14 +2513,14 @@ body::before {
     top: 44px;
     bottom: 44px;
     width: 1px;
-    background: rgba(255, 255, 255, 0.16);
+    background: rgba(184, 166, 255, 0.24);
 }
 
 #screen-about .about-step {
     position: relative;
     counter-increment: about-step;
     display: grid;
-    grid-template-columns: 22px 34px minmax(0, 1fr);
+    grid-template-columns: 22px 36px minmax(0, 1fr);
     align-items: center;
     gap: 10px;
     flex: 1;
@@ -2524,9 +2536,9 @@ body::before {
     width: 22px;
     height: 22px;
     border-radius: 50%;
-    background: #1b1638;
-    border: 1px solid rgba(255, 255, 255, 0.22);
-    color: #b9a8ff;
+    background: rgba(139, 107, 255, 0.16);
+    border: 1px solid rgba(184, 166, 255, 0.36);
+    color: #e4dcff;
     font-family: var(--font-display);
     font-size: 9px;
     font-weight: 700;
@@ -2536,12 +2548,12 @@ body::before {
 #screen-about .about-step-icon {
     display: grid;
     place-items: center;
-    width: 34px;
-    height: 34px;
-    border-radius: 10px;
-    background: rgba(255, 255, 255, 0.08);
-    border: 1px solid rgba(255, 255, 255, 0.12);
-    color: #d8ccff;
+    width: 36px;
+    height: 36px;
+    border-radius: 11px;
+    background: rgba(139, 107, 255, 0.12);
+    border: 1px solid rgba(184, 166, 255, 0.22);
+    color: #e4dcff;
 }
 
 #screen-about .about-step-icon .icon {
@@ -2558,14 +2570,15 @@ body::before {
 
 #screen-about .about-step-label {
     font-family: var(--font-display);
-    font-size: 13.5px;
+    font-size: 14px;
     font-weight: 600;
     line-height: 1.25;
+    letter-spacing: -0.01em;
     color: #fff;
 }
 
 #screen-about .about-step-note {
-    color: rgba(255, 255, 255, 0.58);
+    color: rgba(255, 255, 255, 0.62);
     font-size: 11.5px;
     line-height: 1.35;
 }
@@ -2576,16 +2589,14 @@ body::before {
     border: 1px solid var(--border);
     border-radius: 20px;
     background: var(--surface);
-    box-shadow: var(--sh-1);
+    box-shadow: var(--sh-2);
     overflow: hidden;
 }
 
 #screen-about .about-card {
-    display: grid;
-    grid-template-columns: 36px minmax(0, 1fr);
-    column-gap: 12px;
-    row-gap: 6px;
-    padding: 16px 18px;
+    flex: 1 1 auto;
+    display: block;
+    padding: 18px 20px;
     border: 0;
     border-bottom: 1px solid var(--border);
     border-radius: 0;
@@ -2598,17 +2609,26 @@ body::before {
 }
 
 #screen-about .about-card-header {
-    display: contents;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 10px;
+}
+
+#screen-about .about-card-header::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--border);
 }
 
 #screen-about .about-card-icon {
-    grid-column: 1;
-    grid-row: 1;
     display: grid;
     place-items: center;
-    width: 36px;
-    height: 36px;
-    border-radius: 11px;
+    width: 38px;
+    height: 38px;
+    flex: none;
+    border-radius: 12px;
     background: var(--accent-soft);
     border: 1px solid var(--accent-line);
     color: var(--accent-ink);
@@ -2620,12 +2640,9 @@ body::before {
 }
 
 #screen-about .about-card-title {
-    grid-column: 2;
-    grid-row: 1;
-    align-self: center;
     margin: 0;
     font-family: var(--font-display);
-    font-size: 15.5px;
+    font-size: 16px;
     font-weight: 700;
     line-height: 1.2;
     letter-spacing: -0.015em;
@@ -2635,14 +2652,15 @@ body::before {
 #screen-about .about-card p,
 #screen-about .about-card-sub,
 #screen-about .about-people {
-    grid-column: 2;
+    margin-left: 50px;
 }
 
 #screen-about .about-card p {
-    margin: 0;
+    margin-top: 0;
+    margin-bottom: 0;
     color: var(--text-2);
     font-size: 13px;
-    line-height: 1.55;
+    line-height: 1.6;
 }
 
 #screen-about .about-card p strong {
@@ -2663,48 +2681,69 @@ body::before {
 }
 
 #screen-about .about-card-sub {
-    margin: 0;
+    margin-top: 0;
+    margin-bottom: 0;
     color: var(--accent);
     font-size: 11.5px;
-    font-weight: 600;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
 }
 
 #screen-about .about-people {
-    margin: 0;
+    margin-top: 0;
+    margin-bottom: 0;
     padding: 0;
     list-style: none;
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 6px 12px;
+    gap: 8px 10px;
 }
 
 #screen-about .about-people li {
-    position: relative;
-    padding-left: 12px;
+    justify-self: start;
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 6px 10px;
+    border-radius: var(--r-pill);
+    background: var(--surface-2);
+    border: 1px solid var(--border);
     color: var(--text-2);
-    font-size: 13px;
-    line-height: 1.45;
+    font-size: 12.5px;
+    line-height: 1.35;
 }
 
 #screen-about .about-people li::before {
     content: '';
-    position: absolute;
-    left: 0;
-    top: 0.7em;
-    width: 6px;
-    height: 2px;
-    border-radius: var(--r-pill);
+    flex: none;
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
     background: var(--accent);
 }
 
 #screen-about .about-footer {
-    margin-top: 18px;
-    padding-top: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    margin-top: 20px;
+    padding-top: 16px;
     border-top: 1px solid var(--border);
     color: var(--text-3);
-    font-size: 12px;
+    font-size: 11.5px;
     font-weight: 500;
-    text-align: left;
+    letter-spacing: 0.01em;
+    text-align: center;
+}
+
+#screen-about .about-footer::before,
+#screen-about .about-footer::after {
+    content: '';
+    width: 18px;
+    height: 1px;
+    background: var(--border-strong);
 }
 
 @media (max-width: 900px) {
@@ -2769,9 +2808,12 @@ body::before {
     }
 
     #screen-about .about-card {
-        grid-template-columns: 34px minmax(0, 1fr);
-        column-gap: 10px;
         padding: 15px 16px;
+    }
+
+    #screen-about .about-card-header {
+        gap: 10px;
+        margin-bottom: 8px;
     }
 
     #screen-about .about-card-icon {
@@ -2789,12 +2831,24 @@ body::before {
         font-size: 15px;
     }
 
+    #screen-about .about-card p,
+    #screen-about .about-card-sub,
+    #screen-about .about-people {
+        margin-left: 44px;
+    }
+
     #screen-about .about-card p {
         font-size: 12.5px;
     }
 
     #screen-about .about-people {
         grid-template-columns: 1fr;
+        gap: 6px;
+    }
+
+    #screen-about .about-people li {
+        padding: 5px 9px;
+        font-size: 12px;
     }
 }
 
