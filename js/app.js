@@ -456,6 +456,7 @@ import {
         state.orientation = o.id;
         buildOrientationChips();
         applyOrientationClass();
+        animateOrientationSwitch();
         saveStyle();
       });
       row.appendChild(btn);
@@ -545,6 +546,26 @@ import {
   }
 
   // ---------- Viewfinder / preview ----------
+  let orientationAnimEnd = null;
+
+  function animateOrientationSwitch() {
+    if (orientationAnimEnd) {
+      viewfinder.removeEventListener('animationend', orientationAnimEnd);
+    }
+    viewfinder.classList.remove('is-switching');
+    void viewfinder.offsetWidth;
+    viewfinder.classList.add('is-switching');
+
+    orientationAnimEnd = (event) => {
+      if (event.target !== viewfinder || event.animationName !== 'viewfinderSwitch') return;
+      viewfinder.classList.remove('is-switching');
+      viewfinder.removeEventListener('animationend', orientationAnimEnd);
+      orientationAnimEnd = null;
+      resizeLive();
+    };
+    viewfinder.addEventListener('animationend', orientationAnimEnd);
+  }
+
   function applyOrientationClass() {
     viewfinder.classList.toggle('viewfinder-portrait', state.orientation === 'portrait');
     viewfinder.classList.toggle('viewfinder-landscape', state.orientation === 'landscape');
@@ -556,11 +577,17 @@ import {
     // clientWidth/Height are layout px and ignore the CSS `zoom` used to scale
     // the UI on tablets and phones, so the backing store always matches the
     // displayed size (getBoundingClientRect would come back pre-scaled).
-    liveCanvas.width = Math.max(1, Math.round(viewfinder.clientWidth * getDpr()));
-    liveCanvas.height = Math.max(1, Math.round(viewfinder.clientHeight * getDpr()));
+    const w = Math.max(1, Math.round(viewfinder.clientWidth * getDpr()));
+    const h = Math.max(1, Math.round(viewfinder.clientHeight * getDpr()));
+    if (liveCanvas.width === w && liveCanvas.height === h) return;
+    liveCanvas.width = w;
+    liveCanvas.height = h;
   }
 
   function liveLoop() {
+    // Keep the backing store in step with the frame while it morphs, so the
+    // cover crop stays proportional instead of stretching the preview.
+    if (viewfinder.classList.contains('is-switching')) resizeLive();
     if (video.readyState >= 2) {
       const dpr = getDpr();
       liveCtx.setTransform(dpr, 0, 0, dpr, 0, 0);

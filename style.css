@@ -582,15 +582,36 @@ body::before {
        rather than the viewport, keeping it clear of the edges in every
        orientation. */
     container-type: inline-size;
+    transition: aspect-ratio 0.42s var(--spring-soft), max-width 0.42s var(--spring-soft);
 }
 
 .viewfinder.viewfinder-landscape {
     aspect-ratio: 16 / 9;
+    max-width: 100%;
 }
 
 .viewfinder.viewfinder-portrait {
     aspect-ratio: 3 / 4;
     max-width: 460px;
+}
+
+.viewfinder.is-switching {
+    animation: viewfinderSwitch 0.42s var(--spring-soft);
+}
+
+@keyframes viewfinderSwitch {
+    0% {
+        transform: scale(0.99);
+        opacity: 0.9;
+    }
+    55% {
+        transform: scale(1.006);
+        opacity: 1;
+    }
+    100% {
+        transform: scale(1);
+        opacity: 1;
+    }
 }
 
 /* Gradient hairline along the top edge of the frame. */
