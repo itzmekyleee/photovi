@@ -271,7 +271,9 @@
           <aside class="result-side result-side-left" aria-label="Stickers">
             <div class="side-section" id="sticker-section">
               <div class="side-title">
-                <span class="side-icon">✨</span>
+                <span class="side-icon">
+                  <svg class="icon" aria-hidden="true"><use href="assets/icons/ui-icon-sprite.svg#sparkles"></use></svg>
+                </span>
                 <span>Stickers</span>
                 <span class="side-hint">Pick a photo first</span>
               </div>
@@ -293,7 +295,9 @@
             <div class="result-wrap">
               <canvas id="result-canvas"></canvas>
               <div class="strip-error hidden" id="strip-error" role="alert">
-                <div class="strip-error-icon" aria-hidden="true">⚠️</div>
+                <div class="strip-error-icon" aria-hidden="true">
+                  <svg class="icon"><use href="assets/icons/ui-icon-sprite.svg#alert-triangle"></use></svg>
+                </div>
                 <p class="strip-error-title">Could not build your strip</p>
                 <p class="strip-error-text">Something went wrong while putting your photos together. Your photos are still here — try again.</p>
                 <button class="btn btn-primary" id="strip-retry" type="button">Try again</button>
@@ -314,7 +318,9 @@
           <aside class="result-side result-side-right" aria-label="Photos">
             <div class="side-section">
               <div class="side-title">
-                <span class="side-icon">📷</span>
+                <span class="side-icon">
+                  <svg class="icon" aria-hidden="true"><use href="assets/icons/ui-icon-sprite.svg#camera"></use></svg>
+                </span>
                 <span>Photos</span>
                 <span class="side-hint">Tap a photo to select it</span>
               </div>
@@ -407,73 +413,107 @@
             </div>
           </div>
 
-          <div class="about-hero">
-            <span class="about-badge">School project</span>
-            <h3 class="about-hero-title">Photovi</h3>
-            <p class="about-lede">
-              Photovi is a simple photo booth that runs in your browser. You can
-              take photo strips, add filters and stickers, and pick a theme.
-              Everything happens on your own device, so your photos stay private.
-            </p>
-          </div>
-
-          <div class="about-grid">
-            <section class="about-card">
-              <div class="about-card-header">
-                <span class="about-card-icon">🎓</span>
-                <h3 class="about-card-title">School project</h3>
-              </div>
-              <p>
-                Photovi was made for a school requirement in
-                <strong>Interactive Media Development</strong> at
-                <a href="https://comteq.edu.ph" target="_blank" rel="noopener noreferrer">COMTEQ Computer and Business College</a>
-                for school year 2026&ndash;2027.
+          <div class="about-sheet">
+            <div class="about-hero">
+              <span class="about-badge">School project</span>
+              <h3 class="about-hero-title">Photovi</h3>
+              <p class="about-lede">
+                Photovi is a simple photo booth that runs in your browser. You can
+                take photo strips, add filters and stickers, and pick a theme.
+                Everything happens on your own device, so your photos stay private.
               </p>
-              <p>
-                It is a student project. It is not an official product or a
-                product for sale.
-              </p>
-            </section>
-
-            <section class="about-card">
-              <div class="about-card-header">
-                <span class="about-card-icon">👥</span>
-                <h3 class="about-card-title">Team</h3>
+              <div class="about-steps" aria-label="How Photovi works">
+                <div class="about-step">
+                  <span class="about-step-icon">
+                    <svg class="icon" aria-hidden="true"><use href="assets/icons/ui-icon-sprite.svg#strip"></use></svg>
+                  </span>
+                  <span class="about-step-copy">
+                    <span class="about-step-label">Set up strip</span>
+                    <span class="about-step-note">Pick layout and theme</span>
+                  </span>
+                </div>
+                <div class="about-step">
+                  <span class="about-step-icon">
+                    <svg class="icon" aria-hidden="true"><use href="assets/icons/ui-icon-sprite.svg#camera"></use></svg>
+                  </span>
+                  <span class="about-step-copy">
+                    <span class="about-step-label">Take photos</span>
+                    <span class="about-step-note">Snap your shots</span>
+                  </span>
+                </div>
+                <div class="about-step">
+                  <span class="about-step-icon">
+                    <svg class="icon" aria-hidden="true"><use href="assets/icons/ui-icon-sprite.svg#share"></use></svg>
+                  </span>
+                  <span class="about-step-copy">
+                    <span class="about-step-label">Save or share</span>
+                    <span class="about-step-note">Keep it on your device</span>
+                  </span>
+                </div>
               </div>
-              <p class="about-card-sub">Fantastic4</p>
-              <ul class="about-people">
-                <li>Lawrence Brian Dejan</li>
-                <li>Neoh Del Prado</li>
-                <li>Juliamay Nina Estrada</li>
-                <li>Kyle Tristan Turno</li>
-              </ul>
-            </section>
+            </div>
 
-            <section class="about-card about-card-wide">
-              <div class="about-card-header">
-                <span class="about-card-icon">🤖</span>
-                <h3 class="about-card-title">How AI helped</h3>
-              </div>
-              <p>
-                We wrote most of Photovi's code by hand. AI helped draft part
-                of it and fix bugs, and we reviewed and tested every change
-                before adding it. AI also helped organize and proofread these
-                notes and polish the wording. No AI was used to make the
-                images, icons, or sounds — those are original work by the
-                group.
-              </p>
-            </section>
+            <div class="about-grid">
+              <section class="about-card">
+                <div class="about-card-header">
+                  <span class="about-card-icon">
+                    <svg class="icon" aria-hidden="true"><use href="assets/icons/ui-icon-sprite.svg#graduation"></use></svg>
+                  </span>
+                  <h3 class="about-card-title">School project</h3>
+                </div>
+                <p>
+                  Photovi was made for a school requirement in
+                  <strong>Interactive Media Development</strong> at
+                  <a href="https://comteq.edu.ph" target="_blank" rel="noopener noreferrer">COMTEQ Computer and Business College</a>
+                  for school year 2026&ndash;2027. It is a student project, not
+                  an official product for sale.
+                </p>
+              </section>
 
-            <section class="about-card about-card-wide">
-              <div class="about-card-header">
-                <span class="about-card-icon">🔒</span>
-                <h3 class="about-card-title">Your privacy</h3>
-              </div>
-              <p>
-                Photovi does not send your photos to a server. Your photos are
-                saved only in this browser, on your own device.
-              </p>
-            </section>
+              <section class="about-card">
+                <div class="about-card-header">
+                  <span class="about-card-icon">
+                    <svg class="icon" aria-hidden="true"><use href="assets/icons/ui-icon-sprite.svg#users"></use></svg>
+                  </span>
+                  <h3 class="about-card-title">Team</h3>
+                </div>
+                <p class="about-card-sub">Fantastic4</p>
+                <ul class="about-people">
+                  <li>Lawrence Brian Dejan</li>
+                  <li>Neoh Del Prado</li>
+                  <li>Juliamay Nina Estrada</li>
+                  <li>Kyle Tristan Turno</li>
+                </ul>
+              </section>
+
+              <section class="about-card">
+                <div class="about-card-header">
+                  <span class="about-card-icon">
+                    <svg class="icon" aria-hidden="true"><use href="assets/icons/ui-icon-sprite.svg#sparkles"></use></svg>
+                  </span>
+                  <h3 class="about-card-title">How AI helped</h3>
+                </div>
+                <p>
+                  We wrote most of Photovi's code by hand. AI helped draft part
+                  of it and fix bugs; we reviewed and tested every change before
+                  adding it. AI also helped organize and proofread these notes.
+                  No AI was used to make the images, icons, or sounds.
+                </p>
+              </section>
+
+              <section class="about-card">
+                <div class="about-card-header">
+                  <span class="about-card-icon">
+                    <svg class="icon" aria-hidden="true"><use href="assets/icons/ui-icon-sprite.svg#lock"></use></svg>
+                  </span>
+                  <h3 class="about-card-title">Your privacy</h3>
+                </div>
+                <p>
+                  Photovi never sends your photos to a server. Everything stays
+                  in this browser, on your device.
+                </p>
+              </section>
+            </div>
           </div>
 
           <p class="about-footer">
