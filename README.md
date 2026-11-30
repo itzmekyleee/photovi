@@ -45,27 +45,31 @@ Capture a short series of photos with a live filter and a guided countdown, then
 
 ## Features
 
-- **Multi-shot photobooth**: Capture sequences with Strip, 2×2, 3×3, and Single layouts, plus a custom Strip count from 2 to 12 shots
-- **Live preview**: Real-time camera view with camera flip, mirror toggle, torch support where available, and Auto/HD/Max resolution
-- **Orientation options**: Portrait and landscape strip formats
-- **Filters**: Original, Noir, Vintage, Cool, and Flash, applied live before capture
-- **Custom styling**: Five themes, editable title and subtitle, accent color, and backdrop color
-- **Frame editing**: Retake a frame, move frames left or right, remove a frame, retake all, or start a new session
-- **Stickers**: Add stickers to individual frames, resize them, drag them, remove one, or clear all
-- **Export and share**: Download as PNG or JPG, copy to the clipboard, share natively where supported, or export a boomerang GIF
-- **Local gallery**: Completed strips are saved in IndexedDB and can be filtered, reopened, exported, or deleted
-- **Saved settings**: Style, capture setup (filter, layout, shot count, orientation, resolution, mirror), mute, UI theme, and strip counter persist in `localStorage`
-- **Sound and UI polish**: Countdown beeps, shutter sound, mute toggle, light/dark UI theme, responsive layout, and confetti
-- **Clear error handling**: Friendly messages for camera problems and filters unsupported by the browser, plus a strip-generation error with a Try again button
-- **Web app manifest**: Included manifest and icons for install metadata. Offline caching/service worker support is not implemented yet.
+| Area | Details |
+|------|---------|
+| **Multi-shot photobooth** | Capture sequences with Strip, 2×2, 3×3, and Single layouts, plus a custom Strip count from 2 to 12 shots |
+| **Live preview** | Real-time camera view with camera flip, mirror toggle, torch support where available, and Auto/HD/Max resolution |
+| **Orientation options** | Portrait and landscape strip formats |
+| **Filters** | Original, Noir, Vintage, Cool, and Flash, applied live before capture |
+| **Custom styling** | Five themes, editable title and subtitle, accent color, and backdrop color |
+| **Frame editing** | Retake a frame, move frames left or right, remove a frame, retake all, or start a new session |
+| **Stickers** | Add stickers to individual frames, resize them, drag them, remove one, or clear all |
+| **Export and share** | Download as PNG or JPG, copy to the clipboard, share natively where supported, or export a boomerang GIF |
+| **Local gallery** | Completed strips are saved in IndexedDB and can be filtered, reopened, exported, or deleted |
+| **Saved settings** | Style, capture setup (filter, layout, shot count, orientation, resolution, mirror), mute, UI theme, and strip counter persist in `localStorage` |
+| **Sound and UI polish** | Countdown beeps, shutter sound, mute toggle, light/dark UI theme, responsive layout, and confetti |
+| **Clear error handling** | Friendly messages for camera problems and filters unsupported by the browser, plus a strip-generation error with a Try again button |
+| **Web app manifest** | Included manifest and icons for install metadata. Offline caching/service worker support is not implemented yet. |
 
 ## Tech Stack
 
-- **Vanilla HTML/CSS/JS**: No build step or framework required
-- **Browser APIs**: Camera access (`getUserMedia`), Canvas for preview/filters/composition, Web Audio for countdown and shutter sounds, Web Share for native sharing, Clipboard for copying, and IndexedDB for the gallery
-- **PWA manifest**: Web app manifest and generated PNG icons
-- **Icons and stickers**: SVG sprite system plus SVG sticker assets
-- **Local storage**: `localStorage` for settings and IndexedDB for saved strips
+| Layer | Details |
+|-------|---------|
+| **Vanilla HTML/CSS/JS** | No build step or framework required |
+| **Browser APIs** | Camera access (`getUserMedia`), Canvas for preview/filters/composition, Web Audio for countdown and shutter sounds, Web Share for native sharing, Clipboard for copying, and IndexedDB for the gallery |
+| **PWA manifest** | Web app manifest and generated PNG icons |
+| **Icons and stickers** | SVG sprite system plus SVG sticker assets |
+| **Local storage** | `localStorage` for settings and IndexedDB for saved strips |
 
 ## Getting Started
 
@@ -75,6 +79,9 @@ Capture a short series of photos with a live filter and a guided countdown, then
 - A working camera and audio output
 - Node.js 18 or newer (includes `npx`)
 - For phone testing over the local network: Chrome with the insecure-origin flag configured as described below
+
+> [!IMPORTANT]
+> Camera access requires a secure context: **HTTPS** or `localhost`. The hosted site already uses HTTPS; local `192.168.x.x` testing needs the Chrome flag described below.
 
 ### Running Locally
 
@@ -117,11 +124,13 @@ Chrome treats `localhost` as secure, but a plain `http://192.168.x.x` address is
 
 ## Hosting and Live URL
 
-- **Live site:** https://photovi-booth.vercel.app
-- **Vercel project:** `ktdt/photovi-booth`
-- **Source repository:** https://github.com/itzmekyleee/photovi
-- **Hosting type:** Static site on Vercel — no build step, framework preset **Other**, and the repository root is the output directory.
-- **Production URL:** Use `photovi-booth.vercel.app` as the public link. The earlier `photovi-eight.vercel.app` alias may still resolve, but the `photovi-booth` URL is the current one.
+| Item | Value |
+|------|-------|
+| **Live site** | https://photovi-booth.vercel.app |
+| **Vercel project** | `ktdt/photovi-booth` |
+| **Source repository** | https://github.com/itzmekyleee/photovi |
+| **Hosting type** | Static site on Vercel — no build step, framework preset **Other**, and the repository root is the output directory. |
+| **Production URL** | Use `photovi-booth.vercel.app` as the public link. The earlier `photovi-eight.vercel.app` alias may still resolve, but the `photovi-booth` URL is the current one. |
 
 The bare `photovi.vercel.app` name was already registered to another Vercel project, so it could not be used here. `photovi-booth` was chosen as the clean public name instead.
 
@@ -136,6 +145,9 @@ vercel --prod --yes
 Run `vercel link` first if the clone is not connected to the project yet. Deployment protection is disabled so the site is publicly reachable. If a custom domain is owned later, it can be added in the Vercel dashboard or with `vercel domains add <domain>`.
 
 ## Usage
+
+> [!TIP]
+> Set up the strip first, then take the photos — this matches the booth screen and the steps shown on the About page.
 
 1. **Enable the camera**: Open the app and click **Enable camera**, then allow access in the browser prompt.
 2. **Set up the capture**: In the **Capture** tab, choose the orientation, layout, and shot count. Select a filter, resolution, and optionally flip the camera, mirror the preview, or turn on the torch.
@@ -181,9 +193,11 @@ photovi/
 
 ## Assets
 
-- **Source SVGs**: Logos and stickers live in `assets/` as SVG files
-- **SVG Sprite**: UI icons are defined in `assets/icons/ui-icon-sprite.svg` and referenced via `<use href="...">`
-- **Generated Icons**: PWA PNG icons in `assets/icons/` are generated from SVG sources using `tools/generate-icons.py`. Run it with Python 3 (requires Chrome/Chromium headless and optionally Pillow for optimization).
+| Asset | Details |
+|-------|---------|
+| **Source SVGs** | Logos and stickers live in `assets/` as SVG files |
+| **SVG Sprite** | UI icons are defined in `assets/icons/ui-icon-sprite.svg` and referenced via `<use href="...">` |
+| **Generated Icons** | PWA PNG icons in `assets/icons/` are generated from SVG sources using `tools/generate-icons.py`. Run it with Python 3 (requires Chrome/Chromium headless and optionally Pillow for optimization). |
 
 ```bash
 python3 tools/generate-icons.py
@@ -193,17 +207,21 @@ python3 tools/generate-icons.py
 
 Photovi works in modern browsers that support:
 
-- `getUserMedia` for camera access
-- Canvas 2D for preview, filters, and strip composition
-- Web Audio API for sound effects
-- IndexedDB for the local gallery
+| Requirement | Used for |
+|-------------|----------|
+| `getUserMedia` | Camera access |
+| Canvas 2D | Preview, filters, and strip composition |
+| Web Audio API | Sound effects |
+| IndexedDB | Local gallery |
 
 Optional features depend on the browser and device:
 
-- Web Share API for native sharing
-- Clipboard API for image copying
-- GIF worker support for animated GIF export
-- Torch capability on the camera track
+| Optional API | Used for |
+|--------------|----------|
+| Web Share API | Native sharing |
+| Clipboard API | Image copying |
+| GIF worker support | Animated GIF export |
+| Torch capability | Camera track light |
 
 When an optional feature is unavailable, the app hides the control or shows a clear message instead of crashing.
 
@@ -211,12 +229,14 @@ When an optional feature is unavailable, the app hides the control or shows a cl
 
 Everything runs in your browser. No photos or session data are uploaded to a server.
 
-- Captured photos are processed locally.
-- Completed strips are saved locally in IndexedDB.
-- Style, mute, UI theme, and strip counter settings are saved in `localStorage`.
-- PHOTOVI does not create accounts, require login, or use tracking cookies.
-- You can remove saved strips and settings by clearing this site's data in your browser.
-- The page loads fonts from Google Fonts; no photo or session data is sent with that request.
+| Data or behavior | Where it stays |
+|------------------|----------------|
+| Captured photos | Processed locally. |
+| Completed strips | Saved locally in IndexedDB. |
+| Settings | Style, mute, UI theme, and strip counter settings are saved in `localStorage`. |
+| Accounts | PHOTOVI does not create accounts, require login, or use tracking cookies. |
+| Cleanup | You can remove saved strips and settings by clearing this site's data in your browser. |
+| Fonts | The page loads fonts from Google Fonts; no photo or session data is sent with that request. |
 
 ## Team
 
@@ -231,4 +251,7 @@ Photovi was built by **Fantastic4** for the Interactive Media Development course
 
 ## License and attribution
 
-Photovi is a student project, not a commercial product. See [LICENSE](LICENSE) for the terms that apply to the project's own code and documentation, and [ATTRIBUTION.md](ATTRIBUTION.md) for third-party libraries, fonts, sources, consent records, and AI disclosure.
+> [!WARNING]
+> Photovi is a student project, not a commercial product.
+
+See [LICENSE](LICENSE) for the terms that apply to the project's own code and documentation, and [ATTRIBUTION.md](ATTRIBUTION.md) for third-party libraries, fonts, sources, consent records, and AI disclosure.
