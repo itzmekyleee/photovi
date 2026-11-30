@@ -1,6 +1,39 @@
 # Photovi
 
+<div align="center">
+
+<img src="assets/photovi_logo.svg" alt="Photovi logo" width="160" />
+
+<a href="https://photovi-booth.vercel.app"><img src="https://img.shields.io/badge/Live%20demo-photovi--booth-6C4CF5?style=for-the-badge&amp;logo=vercel&amp;logoColor=white" alt="Live demo" /></a>
+<a href="#tech-stack"><img src="https://img.shields.io/badge/Stack-HTML%20%7C%20CSS%20%7C%20JS-1572B6?style=for-the-badge&amp;logo=html5&amp;logoColor=white" alt="Tech stack" /></a>
+<a href="#privacy"><img src="https://img.shields.io/badge/Privacy-local%20only-12A594?style=for-the-badge" alt="Local-only privacy" /></a>
+<a href="LICENSE"><img src="https://img.shields.io/badge/License-student%20project-14112B?style=for-the-badge" alt="License" /></a>
+
+</div>
+
 A client-side photobooth web app for taking multi-shot photo strips right in your browser. Snap, style, save, and export your strips as PNG/JPG or share them — everything stays local, no uploads required.
+
+> [!NOTE]
+> **Live demo:** https://photovi-booth.vercel.app — no install, no account, no uploads.
+
+---
+
+## Contents
+
+- [Intended Audience](#intended-audience)
+- [Features](#features)
+- [Tech Stack](#tech-stack)
+- [Getting Started](#getting-started)
+- [Hosting and Live URL](#hosting-and-live-url)
+- [Usage](#usage)
+- [Project Structure](#project-structure)
+- [Assets](#assets)
+- [Browser Compatibility](#browser-compatibility)
+- [Privacy](#privacy)
+- [Team](#team)
+- [License and attribution](#license-and-attribution)
+
+---
 
 ## Intended Audience
 
