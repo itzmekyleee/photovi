@@ -82,6 +82,26 @@ Chrome treats `localhost` as secure, but a plain `http://192.168.x.x` address is
 
 > This flag is only for local testing. A deployed version should be served over HTTPS. If the phone cannot reach the address, check that both devices are on the same network and that the firewall allows the `serve` port.
 
+## Hosting and Live URL
+
+- **Live site:** https://photovi-booth.vercel.app
+- **Vercel project:** `ktdt/photovi-booth`
+- **Source repository:** https://github.com/itzmekyleee/photovi
+- **Hosting type:** Static site on Vercel — no build step, framework preset **Other**, and the repository root is the output directory.
+- **Production URL:** Use `photovi-booth.vercel.app` as the public link. The earlier `photovi-eight.vercel.app` alias may still resolve, but the `photovi-booth` URL is the current one.
+
+The bare `photovi.vercel.app` name was already registered to another Vercel project, so it could not be used here. `photovi-booth` was chosen as the clean public name instead.
+
+No backend or database hosting is required. Photovi runs entirely in the browser: camera access uses `getUserMedia`, settings are stored in `localStorage`, and saved strips are stored in `IndexedDB`. Vercel provides the HTTPS connection that browsers require for camera access. A service like Supabase would only be needed if the app later adds accounts, cloud sync, or shared galleries.
+
+The GitHub repository is connected to the Vercel project, so pushes to `main` create new deployments automatically. To deploy manually from a local clone:
+
+```bash
+vercel --prod --yes
+```
+
+Run `vercel link` first if the clone is not connected to the project yet. Deployment protection is disabled so the site is publicly reachable. If a custom domain is owned later, it can be added in the Vercel dashboard or with `vercel domains add <domain>`.
+
 ## Usage
 
 1. **Enable the camera**: Open the app and click **Enable camera**, then allow access in the browser prompt.
