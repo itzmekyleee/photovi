@@ -130,7 +130,7 @@ Chrome treats `localhost` as secure, but a plain `http://192.168.x.x` address is
 | **Vercel project** | `ktdt/photovi-booth` |
 | **Source repository** | https://github.com/itzmekyleee/photovi |
 | **Hosting type** | Static site on Vercel — no build step, framework preset **Other**, and the repository root is the output directory. |
-| **Production URL** | Use `photovi-booth.vercel.app` as the public link. The earlier `photovi-eight.vercel.app` alias may still resolve, but the `photovi-booth` URL is the current one. |
+| **Production URL** | Use `photovi-booth.vercel.app` as the public link. The earlier `photovi-eight.vercel.app` alias was retired; `photovi-booth` is the current URL. |
 
 The bare `photovi.vercel.app` name was already registered to another Vercel project, so it could not be used here. `photovi-booth` was chosen as the clean public name instead.
 
