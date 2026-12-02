@@ -1,0 +1,107 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="820" viewBox="0 0 1200 820" role="img" aria-labelledby="title desc">
+  <title id="title">PHOTOVI FMEA risk map: severity versus occurrence</title>
+  <desc id="desc">A five by five heat map of twelve FMEA failure modes. The highest RPN modes are regression, gallery save, canvas memory, camera freeze, and layout overflow.</desc>
+  <rect width="1200" height="820" fill="#ffffff"/>
+  <text x="60" y="44" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="24" font-weight="700" fill="#14112B">FMEA Risk Map — Severity vs Occurrence</text>
+  <text x="60" y="68" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" fill="#5B6475">PHOTOVI · 12 failure modes · cell shade = S × O · RPN = S × O × D · see report for ratings and actions</text>
+
+  <rect x="140" y="535" width="155" height="105" fill="#DCFCE7" stroke="#FFFFFF" stroke-width="1.5"/>
+  <rect x="140" y="430" width="155" height="105" fill="#DCFCE7" stroke="#FFFFFF" stroke-width="1.5"/>
+  <rect x="140" y="325" width="155" height="105" fill="#DCFCE7" stroke="#FFFFFF" stroke-width="1.5"/>
+  <rect x="140" y="220" width="155" height="105" fill="#DCFCE7" stroke="#FFFFFF" stroke-width="1.5"/>
+  <rect x="140" y="115" width="155" height="105" fill="#FEF3C7" stroke="#FFFFFF" stroke-width="1.5"/>
+  <rect x="295" y="535" width="155" height="105" fill="#DCFCE7" stroke="#FFFFFF" stroke-width="1.5"/>
+  <rect x="295" y="430" width="155" height="105" fill="#DCFCE7" stroke="#FFFFFF" stroke-width="1.5"/>
+  <rect x="295" y="325" width="155" height="105" fill="#FEF3C7" stroke="#FFFFFF" stroke-width="1.5"/>
+  <rect x="295" y="220" width="155" height="105" fill="#FEF3C7" stroke="#FFFFFF" stroke-width="1.5"/>
+  <rect x="295" y="115" width="155" height="105" fill="#FED7AA" stroke="#FFFFFF" stroke-width="1.5"/>
+  <rect x="450" y="535" width="155" height="105" fill="#DCFCE7" stroke="#FFFFFF" stroke-width="1.5"/>
+  <rect x="450" y="430" width="155" height="105" fill="#FEF3C7" stroke="#FFFFFF" stroke-width="1.5"/>
+  <rect x="450" y="325" width="155" height="105" fill="#FEF3C7" stroke="#FFFFFF" stroke-width="1.5"/>
+  <rect x="450" y="220" width="155" height="105" fill="#FED7AA" stroke="#FFFFFF" stroke-width="1.5"/>
+  <rect x="450" y="115" width="155" height="105" fill="#FECACA" stroke="#FFFFFF" stroke-width="1.5"/>
+  <rect x="605" y="535" width="155" height="105" fill="#DCFCE7" stroke="#FFFFFF" stroke-width="1.5"/>
+  <rect x="605" y="430" width="155" height="105" fill="#FEF3C7" stroke="#FFFFFF" stroke-width="1.5"/>
+  <rect x="605" y="325" width="155" height="105" fill="#FED7AA" stroke="#FFFFFF" stroke-width="1.5"/>
+  <rect x="605" y="220" width="155" height="105" fill="#FECACA" stroke="#6C4CF5" stroke-width="3"/>
+  <rect x="605" y="115" width="155" height="105" fill="#FECACA" stroke="#FFFFFF" stroke-width="1.5"/>
+  <rect x="760" y="535" width="155" height="105" fill="#FEF3C7" stroke="#FFFFFF" stroke-width="1.5"/>
+  <rect x="760" y="430" width="155" height="105" fill="#FED7AA" stroke="#FFFFFF" stroke-width="1.5"/>
+  <rect x="760" y="325" width="155" height="105" fill="#FECACA" stroke="#FFFFFF" stroke-width="1.5"/>
+  <rect x="760" y="220" width="155" height="105" fill="#FECACA" stroke="#FFFFFF" stroke-width="1.5"/>
+  <rect x="760" y="115" width="155" height="105" fill="#FECACA" stroke="#FFFFFF" stroke-width="1.5"/>
+  <text x="372.5" y="481.5" text-anchor="middle" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="10.5" font-weight="700" fill="#166534">FM-06 · RPN 16</text>
+  <text x="372.5" y="493.5" text-anchor="middle" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="10" fill="#166534" opacity="0.85">Font timing</text>
+  <text x="372.5" y="350.5" text-anchor="middle" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="10.5" font-weight="700" fill="#92400E">FM-07 · RPN 24</text>
+  <text x="372.5" y="362.5" text-anchor="middle" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="10" fill="#92400E" opacity="0.85">Asset load</text>
+  <text x="372.5" y="376.5" text-anchor="middle" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="10.5" font-weight="700" fill="#92400E">FM-10 · RPN 18</text>
+  <text x="372.5" y="388.5" text-anchor="middle" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="10" fill="#92400E" opacity="0.85">Layout overflow</text>
+  <text x="372.5" y="402.5" text-anchor="middle" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="10.5" font-weight="700" fill="#92400E">FM-12 · RPN 18</text>
+  <text x="372.5" y="414.5" text-anchor="middle" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="10" fill="#92400E" opacity="0.85">Font privacy</text>
+  <text x="527.5" y="468.5" text-anchor="middle" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="10.5" font-weight="700" fill="#92400E">FM-09 · RPN 12</text>
+  <text x="527.5" y="480.5" text-anchor="middle" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="10" fill="#92400E" opacity="0.85">GIF export</text>
+  <text x="527.5" y="494.5" text-anchor="middle" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="10.5" font-weight="700" fill="#92400E">FM-11 · RPN 12</text>
+  <text x="527.5" y="506.5" text-anchor="middle" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="10" fill="#92400E" opacity="0.85">Audio cue</text>
+  <text x="527.5" y="376.5" text-anchor="middle" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="10.5" font-weight="700" fill="#92400E">FM-02 · RPN 27</text>
+  <text x="527.5" y="388.5" text-anchor="middle" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="10" fill="#92400E" opacity="0.85">Camera freeze</text>
+  <text x="527.5" y="271.5" text-anchor="middle" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="10.5" font-weight="700" fill="#9A3412">FM-04 · RPN 36</text>
+  <text x="527.5" y="283.5" text-anchor="middle" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="10" fill="#9A3412" opacity="0.85">Canvas memory</text>
+  <text x="527.5" y="166.5" text-anchor="middle" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="10.5" font-weight="700" fill="#991B1B">FM-05 · RPN 15</text>
+  <text x="527.5" y="178.5" text-anchor="middle" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="10" fill="#991B1B" opacity="0.85">Permission</text>
+  <text x="682.5" y="481.5" text-anchor="middle" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="10.5" font-weight="700" fill="#92400E">FM-08 · RPN 16</text>
+  <text x="682.5" y="493.5" text-anchor="middle" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="10" fill="#92400E" opacity="0.85">Share/clipboard</text>
+  <text x="682.5" y="376.5" text-anchor="middle" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="10.5" font-weight="700" fill="#9A3412">FM-03 · RPN 36</text>
+  <text x="682.5" y="388.5" text-anchor="middle" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="10" fill="#9A3412" opacity="0.85">Style edits</text>
+  <text x="682.5" y="271.5" text-anchor="middle" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="10.5" font-weight="700" fill="#991B1B">FM-01 · RPN 64</text>
+  <text x="682.5" y="283.5" text-anchor="middle" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="10" fill="#991B1B" opacity="0.85">Regression</text>
+  <text x="217.5" y="665" text-anchor="middle" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="600" fill="#3A4254">1</text>
+  <text x="372.5" y="665" text-anchor="middle" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="600" fill="#3A4254">2</text>
+  <text x="527.5" y="665" text-anchor="middle" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="600" fill="#3A4254">3</text>
+  <text x="682.5" y="665" text-anchor="middle" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="600" fill="#3A4254">4</text>
+  <text x="837.5" y="665" text-anchor="middle" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="600" fill="#3A4254">5</text>
+  <text x="124" y="592.5" text-anchor="end" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="600" fill="#3A4254">1</text>
+  <text x="124" y="487.5" text-anchor="end" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="600" fill="#3A4254">2</text>
+  <text x="124" y="382.5" text-anchor="end" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="600" fill="#3A4254">3</text>
+  <text x="124" y="277.5" text-anchor="end" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="600" fill="#3A4254">4</text>
+  <text x="124" y="172.5" text-anchor="end" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="600" fill="#3A4254">5</text>
+  <text x="527.5" y="692" text-anchor="middle" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" fill="#5B6475">Occurrence  (1 = rare … 5 = frequent)</text>
+  <text transform="translate(52 377.5) rotate(-90)" text-anchor="middle" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" fill="#5B6475">Severity  (1 = minor … 5 = severe)</text>
+  <text x="950" y="140" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" font-weight="700" fill="#14112B">EXPOSURE BAND (S × O)</text>
+  <rect x="950" y="154" width="20" height="18" rx="4" fill="#DCFCE7" stroke="#FFFFFF"/>
+  <text x="980" y="168" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" fill="#3A4254">1–4</text>
+  <rect x="950" y="181" width="20" height="18" rx="4" fill="#FEF3C7" stroke="#FFFFFF"/>
+  <text x="980" y="195" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" fill="#3A4254">5–9</text>
+  <rect x="950" y="208" width="20" height="18" rx="4" fill="#FED7AA" stroke="#FFFFFF"/>
+  <text x="980" y="222" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" fill="#3A4254">10–14</text>
+  <rect x="950" y="235" width="20" height="18" rx="4" fill="#FECACA" stroke="#FFFFFF"/>
+  <text x="980" y="249" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" fill="#3A4254">15–25</text>
+  <line x1="950" y1="278" x2="1145" y2="278" stroke="#E6E3F2"/>
+  <text x="950" y="302" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" font-weight="700" fill="#14112B">RPN PRIORITY QUEUE</text>
+  <text x="950" y="326" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#6C4CF5">FM-01</text>
+  <text x="1002" y="326" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#14112B">64</text>
+  <text x="1028" y="326" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" fill="#3A4254">Regression</text>
+  <text x="950" y="350" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#6C4CF5">FM-03</text>
+  <text x="1002" y="350" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#14112B">36</text>
+  <text x="1028" y="350" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" fill="#3A4254">Style edits</text>
+  <text x="950" y="374" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#6C4CF5">FM-04</text>
+  <text x="1002" y="374" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#14112B">36</text>
+  <text x="1028" y="374" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" fill="#3A4254">Canvas memory</text>
+  <text x="950" y="398" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#6C4CF5">FM-02</text>
+  <text x="1002" y="398" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#14112B">27</text>
+  <text x="1028" y="398" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" fill="#3A4254">Camera freeze</text>
+  <text x="950" y="422" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#6C4CF5">FM-07</text>
+  <text x="1002" y="422" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#14112B">24</text>
+  <text x="1028" y="422" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" fill="#3A4254">Asset load</text>
+  <rect x="950" y="462" width="195" height="58" rx="8" fill="#F5F2FF" stroke="#D8CFFF"/>
+  <text x="964" y="484" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11" font-weight="700" fill="#5B3FF0">Top 4 modes = 163 of 294 RPN</text>
+  <text x="964" y="503" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11" fill="#3A4254">55% of risk; focus QA hours here first.</text>
+  <line x1="950" y1="544" x2="1145" y2="544" stroke="#E6E3F2"/>
+  <text x="950" y="570" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11" font-weight="700" fill="#14112B">How to read this map</text>
+  <text x="950" y="588" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11" font-weight="400" fill="#5B6475">Shade shows exposure before</text>
+  <text x="950" y="606" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11" font-weight="400" fill="#5B6475">detection. RPN orders the queue.</text>
+  <text x="950" y="624" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11" font-weight="400" fill="#5B6475">No test execution data yet:</text>
+  <text x="950" y="642" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11" font-weight="400" fill="#5B6475">ratings come from the test-plan</text>
+  <text x="950" y="660" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11" font-weight="400" fill="#5B6475">risks, Git defect history, and</text>
+  <text x="950" y="678" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11" font-weight="400" fill="#5B6475">code inspection. Re-score after</text>
+  <text x="950" y="696" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11" font-weight="400" fill="#5B6475">the first execution cycle.</text>
+</svg>
