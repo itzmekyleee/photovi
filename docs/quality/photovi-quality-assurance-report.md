@@ -53,11 +53,11 @@
 
 PHOTOVI is a photobooth that runs entirely in the browser. The browser takes the photos, builds the strip, saves it on the device, and exports it. There is no server and no account, so most quality problems happen where the app meets the browser or the phone.
 
-The first test execution cycle is complete. On 16 November 2026, the team ran **27 of the 28 planned cases**: **26 passed, 1 failed, and 1 was blocked**. That is a **96.3% pass rate among executed cases** and **92.9% of all planned cases**. The failure is **DEF-001** (Medium): custom theme colors in the Theme section are not saved after the page is refreshed. The blocked case is **TC-CAM-002** because the test laptop has one camera and no torch, so camera flip and torch could not be run.
+The first test execution cycle is complete. On 16 November 2026, we ran **27 of the 28 planned cases**: **26 passed, 1 failed, and 1 was blocked**. That is a **96.3% pass rate among executed cases** and **92.9% of all planned cases**. The failure is **DEF-001** (Medium): custom theme colors in the Theme section are not saved after the page is refreshed. The blocked case is **TC-CAM-002** because the test laptop has one camera and no torch, so camera flip and torch could not be run.
 
 The results change the quality picture. The core camera, capture, layout, export, gallery, performance, security, compatibility, accessibility, and user-acceptance paths all passed in the tested environment. The remaining risk is concentrated in **persistence** (DEF-001) and in modes the run could not cover: one-camera flip and torch, 12-shot maximum resolution, maximum-length text, and real mobile hardware. The suite is still manual, so regression risk remains high.
 
-This report applies two tools to that problem:
+We apply two tools to that problem:
 
 | Tool | Type | What it produced |
 |---|---|---|
@@ -85,12 +85,12 @@ This report applies two tools to that problem:
 
 | Aspect | Detail |
 |---|---|
-| **Team** | Fantastic4: three testers, Dejan, Del Prado, and Estrada, and one developer, Turno, who wrote all the code. |
+| **Our group** | Fantastic4: three testers, Dejan, Del Prado, and Estrada, and one developer, Turno, who wrote all the code. |
 | **Capacity** | About 12–15 hours of QA work across 12 working days (5–20 November 2026), using shared personal devices. |
 | **Process** | Manual system testing completed on 16 November 2026, one user-acceptance scenario, browser developer tools, and a shared repository for documents and defects. |
 | **Constraints** | One-semester deadline, no budget for paid tools, and camera, share, and clipboard flows that are hard to automate. |
 
-This is a group report. All four members took part in the two workshops and reviewed the scores and diagrams. Turno supplied the technical details from the code; Dejan, Del Prado, and Estrada supplied the test cases and defect evidence. **Turno is the only member who writes code**; the three testers prepare the cases, run the manual checks, and log defects.
+As a group, we ran both workshops and reviewed the scores and diagrams. **Turno is our only coder** and supplied the technical details from the code; Dejan, Del Prado, and Estrada wrote the test cases, ran the manual checks, and logged the defects.
 
 | Member | Project role |
 |---|---|
@@ -99,7 +99,7 @@ This is a group report. All four members took part in the two workshops and revi
 | **Estrada** | Tester; requirements and design portfolio |
 | **Turno** | Developer; all coding, technical review, and deployment |
 
-The organizational point is simple: the team cannot adopt a heavy measurement program. The tools must be **easy to explain, quick to run in a workshop, and useful on the first afternoon**. FMEA and Ishikawa meet that test. A control chart or a large metrics dashboard would not.
+The organizational point is simple: we cannot adopt a heavy measurement program. The tools must be **easy to explain, quick to run in a workshop, and useful on the first afternoon**. FMEA and Ishikawa meet that test. A control chart or a large metrics dashboard would not.
 
 ### 2.3 Quality baseline
 
@@ -120,9 +120,9 @@ FMEA and the Ishikawa diagram are established quality tools. FMEA is used to stu
 | Candidate tool | Fit for PHOTOVI now | Verdict |
 |---|---|---|
 | **FMEA** | Looks ahead at what could fail and ranks risk before and during testing. | **Selected** |
-| **Ishikawa diagram** | Groups causes across code, process, environment, and people so the team can see the whole problem. | **Selected** |
+| **Ishikawa diagram** | Groups causes across code, process, environment, and people so we can see the whole problem. | **Selected** |
 | **Pareto chart** | Good for ranking defect counts, but the first run found only one defect, so the counts are still too small. | Defer |
-| **Check sheet** | Useful for collecting results, and the team now has one, but it is a data-collection aid, not an analysis document. | Supporting only |
+| **Check sheet** | Useful for collecting results, and we now have one, but it is a data-collection aid, not an analysis document. | Supporting only |
 | **Histogram or scatter diagram** | Need numbers from many runs, and the project has one cycle. | Not suitable yet |
 | **Control chart** | Needs a stable process with many data points; a one-semester static app does not provide that. | Not suitable |
 | **Flowchart** | Already covered by the use cases and requirements; it shows flow, not risk or cause. | Redundant |
@@ -142,7 +142,7 @@ FMEA without Ishikawa gives a ranked list with no root cause. Ishikawa without F
 
 ### 4.1 Summary
 
-The team executed the test plan on **16 November 2026**. The workbook merges two sessions: Del Prado alone for the videos, and Del Prado with Estrada for the screenshots. The environment was **Brave on Linux Nobara and Windows**. The workbook names Del Prado and Estrada as the testers for this run; Dejan is the third tester on the team.
+We executed the test plan on **16 November 2026**. The workbook merges two sessions: Del Prado alone for the videos, and Del Prado with Estrada for the screenshots. The environment was **Brave on Linux Nobara and Windows**. The workbook names Del Prado and Estrada as the testers for this run; Dejan is our third tester.
 
 | Measure | Count | Share |
 |---|---|---|
@@ -260,7 +260,7 @@ FMEA looks at each failure mode and asks three questions: how bad is the effect,
 
 **Bands:** 1–12 low, 13–24 medium, 25–49 high, 50–125 critical.
 
-We ran a 90-minute workshop with all four members before execution. We used the test-plan risks, the project history, and Turno’s review of the camera, strip, export, and gallery code. After the 16 November run, we changed one row: **FM-03**. DEF-001 gave direct evidence, so occurrence moved from 3 to 4 and detection moved from 4 to 3. The RPN stayed at 36. The other scores were left unchanged because one manual pass on one browser engine is not enough to lower them. The 1–5 scales are our own simple scales, adapted from general FMEA practice [1], [4].
+We ran a 90-minute workshop as a group before execution. We used the test-plan risks, the project history, and Turno’s review of the camera, strip, export, and gallery code. After the 16 November run, we changed one row: **FM-03**. DEF-001 gave direct evidence, so occurrence moved from 3 to 4 and detection moved from 4 to 3. The RPN stayed at 36. The other scores were left unchanged because one manual pass on one browser engine is not enough to lower them. The 1–5 scales are our own simple scales, adapted from general FMEA practice [1], [4].
 
 ### 5.2 Failure modes and ratings
 
@@ -310,7 +310,7 @@ We ran a 90-minute workshop with all four members before execution. We used the 
 | **FM-11** | Countdown and shutter audio passed; muted and blocked states were not fully forced | Start audio on the first tap | Dejan tests muted and blocked sound | 8 |
 | **FM-12** | Security check found no uploads or cookies; the external font request was not separately checked | Host the fonts locally or explain the request in the privacy note | Estrada checks the note and confirms no external font request | 12 |
 
-Turno writes all the code and does not run these tests. Dejan, Del Prado, and Estrada run every test and check every fix.
+Turno is our only coder and does not run these tests. Dejan, Del Prado, and Estrada run every test and check every fix.
 
 The “risk after fix” scores assume the actions are completed and checked. They are planning targets, not guarantees. The first run confirms 26 of 27 executed cases pass, but it does not remove the untested modes. The projected total falls from **294 to 154**, about a **48% reduction**.
 
@@ -344,7 +344,7 @@ What the map makes obvious:
 
 **Effect:** *A PHOTOVI session fails, or produces a strip that is blank, clipped, or wrong, and the problem is found only after capture.*
 
-We ran a 45-minute workshop with all four members: five minutes to agree on the effect, fifteen minutes to write possible causes silently, ten minutes to group them, and fifteen minutes to vote on the branches most likely to explain an escaped defect. The six groups are **method, machine, material, measurement, people, and code**. Code replaces “mother nature” because this is a software system. The method follows the cause-and-effect approach popularized by Kaoru Ishikawa and included in the seven basic quality tools [2], [3], [5].
+We ran a 45-minute workshop as a group: five minutes to agree on the effect, fifteen minutes to write possible causes silently, ten minutes to group them, and fifteen minutes to vote on the branches most likely to explain an escaped defect. The six groups are **method, machine, material, measurement, people, and code**. Code replaces “mother nature” because this is a software system. The method follows the cause-and-effect approach popularized by Kaoru Ishikawa and included in the seven basic quality tools [2], [3], [5].
 
 After the 16 November run, we updated the method and code branches with the actual result. The effect statement did not change because the failed case still produces a strip that looks wrong after reload.
 
@@ -362,7 +362,7 @@ After the 16 November run, we updated the method and code branches with the actu
 | **Machine** | One-camera, no-torch laptop blocked TC-CAM-002; only Brave on Linux and Windows was tested; private mode and full storage were not forced | Environment note; blocked case; gallery test | FM-02, FM-03, FM-09 |
 | **Material** | 12-shot maximum resolution and maximum-length text were not covered; fonts and stickers loaded in normal tests | TC-RES-001, TC-CAP-001, and TC-LAY-001 passed; edge content still open | FM-04, FM-06, FM-07, FM-10 |
 | **Measurement** | One defect log with severity and priority; only one defect, so no baseline; visual quality is still judged by eye | DEF-001 is Medium and Open; one execution cycle | All, especially FM-01 detection |
-| **People** | Three testers and one developer; 12–15 hours; the run was recorded by Del Prado and Estrada; shared devices; one-semester deadline | Team roles; workbook note | FM-01, FM-05 |
+| **People** | Three testers and one developer; 12–15 hours; the run was recorded by Del Prado and Estrada; shared devices; one-semester deadline | Our roles; workbook note | FM-01, FM-05 |
 | **Code** | Custom Theme colors are not fully saved; only the highlight and background under “Your Text” persist; large main script; some errors are hidden | TC-CUS-002 / DEF-001; code review | FM-03, FM-04, FM-08 |
 
 ### 6.4 Five Whys on the strongest branch
@@ -422,13 +422,13 @@ That is **10 main checks plus one forced-failure check**, not full coverage.
 
 **The first execution cycle changes the story.** PHOTOVI is not failing broadly: 26 of 27 executed cases passed, and all 17 high-priority cases passed. The one real failure is DEF-001, a Medium persistence defect, and the one blocked case is a hardware limitation, not a pass.
 
-**FMEA is still the best tool for this system.** The pass rate is good news, but it does not remove the top risk. Regression (64) stays first because the suite is manual, and the unverified modes (FM-02, FM-04, FM-10) still need targeted checks. FMEA keeps the team from confusing “26 passed” with “finished.”
+**FMEA is still the best tool for this system.** The pass rate is good news, but it does not remove the top risk. Regression (64) stays first because the suite is manual, and the unverified modes (FM-02, FM-04, FM-10) still need targeted checks. FMEA keeps us from confusing “26 passed” with “finished.”
 
 **The Ishikawa diagram is the right partner.** The actual failure confirms the method and code branches: the app does not save every style value, and the manual process had no reload check until the first test run. A manual-only process cannot see that kind of gap, and a hidden persistence failure makes the next manual pass less effective.
 
 **Cypress is worth adding, but only in a small way.** A 10-check smoke suite around startup, camera, capture, export, and gallery would protect the paths that already pass and lower the detection score of the top modes. It will not replace user testing, real camera/torch checks, or visual review, and it should not be presented as full coverage.
 
-**The next step is not another document.** It is to fix DEF-001, rerun TC-CUS-002, repeat TC-CAM-002 on a phone with two cameras and a torch, add the missing 12-shot and long-text checks, and then re-score the FMEA. A **Pareto chart of real defect counts** is still premature with one open defect. It becomes useful after the next cycle, when the team has enough failures to rank.
+**The next step is not another document.** It is to fix DEF-001, rerun TC-CUS-002, repeat TC-CAM-002 on a phone with two cameras and a torch, add the missing 12-shot and long-text checks, and then re-score the FMEA. A **Pareto chart of real defect counts** is still premature with one open defect. It becomes useful after the next cycle, when we have enough failures to rank.
 
 ---
 
@@ -456,7 +456,7 @@ That is **10 main checks plus one forced-failure check**, not full coverage.
 
 - Test results are as recorded on 16 November 2026; no later results were available.
 - The workbook merges two sessions: Del Prado alone for videos, and Del Prado with Estrada for screenshots.
-- FMEA scores are structured team judgment, not measured frequencies. One row (FM-03) was revised using DEF-001; the others were left unchanged after one manual cycle.
+- FMEA scores are our structured judgment, not measured frequencies. One row (FM-03) was revised using DEF-001; the others were left unchanged after one manual cycle.
 - Cypress is a recommendation, not an implemented dependency. The project has no automated test setup at the time of writing.
 - The system has no production telemetry, so “how often” estimates come from code review, test-plan risks, and device differences.
 
@@ -467,5 +467,5 @@ That is **10 main checks plus one forced-failure check**, not full coverage.
 - TC-CAM-002 is blocked, so camera flip and torch remain unverified.
 - The run did not cover 12-shot maximum resolution, maximum-length text, low-end Android, or forced unsupported share and clipboard paths.
 - The sample of historical defects is small and comes from project history, not a formal defect log.
-- Severity and occurrence scores can be biased by the person assigning them. The workshop format and clear scale definitions reduce this, but do not remove it.
-- The report does not claim statistical validity or full test coverage.
+- Severity and occurrence scores can be biased by whoever assigns them. Our workshop format and clear scale definitions reduce this, but do not remove it.
+- We do not claim statistical validity or full test coverage.
