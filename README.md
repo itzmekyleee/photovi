@@ -20,24 +20,36 @@ A client-side photobooth web app for taking multi-shot photo strips right in you
 
 ## Contents
 
-- [Intended Audience](#intended-audience)
+- [Target Audience](#target-audience)
+- [Project Objectives](#project-objectives)
+- [Primary Task](#primary-task)
 - [Features](#features)
 - [Tech Stack](#tech-stack)
 - [Getting Started](#getting-started)
 - [Hosting and Live URL](#hosting-and-live-url)
 - [Usage](#usage)
 - [Project Structure](#project-structure)
-- [Assets](#assets)
-- [Browser Compatibility](#browser-compatibility)
+- [Media Assets and Credits](#media-assets-and-credits)
+- [Supported Browsers and Devices](#supported-browsers-and-devices)
+- [Known Limitations](#known-limitations)
 - [Privacy](#privacy)
 - [Team](#team)
 - [License and attribution](#license-and-attribution)
 
 ---
 
-## Intended Audience
+## Target Audience
 
 Photovi is made for young adults and student groups (roughly ages 15–25) who want a fun, shareable group photo experience during casual social gatherings — house parties, dorm hangouts, or small celebrations. It is designed primarily for a phone shared or propped up during a session, but it also works on tablets and laptops with a camera. No technical or photo-editing experience is needed: just a browser and permission to use the camera.
+
+## Project Objectives
+
+- Build a complete browser-based photobooth that works without installation, an account, or a backend.
+- Recreate the guided photobooth experience with live filters, countdown, flash, and shutter feedback.
+- Let users compose, style, save, and export multi-shot photo strips.
+- Keep photos, strips, and settings on the user's device.
+- Make the interface usable on phones first, with support for tablets and laptops.
+- Handle missing camera, storage, sharing, and clipboard features with clear messages instead of dead ends.
 
 ## Primary Task
 
@@ -191,7 +203,7 @@ photovi/
 └── README.md
 ```
 
-## Assets
+## Media Assets and Credits
 
 | Asset | Details |
 |-------|---------|
@@ -203,9 +215,28 @@ photovi/
 python3 tools/generate-icons.py
 ```
 
-## Browser Compatibility
+### Credits and licenses
 
-Photovi works in modern browsers that support:
+| Asset | Credit | License or permission |
+|-------|--------|-----------------------|
+| **Photovi logo, UI icon sprite, and sticker SVGs** | Original work by Fantastic4 | Project terms; see [LICENSE](LICENSE) |
+| **Filter thumbnail sample photo** | Juliamay Estrada | Used with permission; consent recorded in the [design portfolio §9.2](docs/design-portfolio.md#92-consent-and-release-records) |
+| **Inter and Space Grotesk fonts** | Google Fonts | SIL Open Font License 1.1 |
+| **gif.js** | Johan Nordberg | MIT License |
+| **canvas-confetti** | Kiril Vatev | ISC License |
+| **Countdown, shutter, ready, finish, and error sounds** | Synthesized at runtime by Photovi | Original work; no sampled audio files |
+
+Full third-party notices, font terms, consent records, and the AI disclosure are in [ATTRIBUTION.md](ATTRIBUTION.md).
+
+## Supported Browsers and Devices
+
+Photovi is designed for current versions of **Chrome, Edge, Firefox, and Safari** that support the required browser APIs. A working camera and a secure connection (`https://` or `localhost`) are also required.
+
+| Device | Support |
+|--------|---------|
+| **Smartphones** | Primary target. Works in portrait or landscape; camera flip and torch depend on the phone's hardware and browser. |
+| **Tablets** | Supported for shared viewing and capture; the layout adapts to the larger screen. |
+| **Laptops and desktops** | Supported with a built-in or connected webcam. |
 
 | Requirement | Used for |
 |-------------|----------|
@@ -224,6 +255,17 @@ Optional features depend on the browser and device:
 | Torch capability | Camera track light |
 
 When an optional feature is unavailable, the app hides the control or shows a clear message instead of crashing.
+
+## Known Limitations
+
+- Camera access needs a secure context (`https://` or `localhost`) and explicit browser permission.
+- There is no backend, user account, cloud sync, shared gallery, or direct social-media posting. Saved strips and settings stay in the current browser profile.
+- Clearing site data removes the local gallery and saved settings.
+- Offline use is not available because no service worker is implemented; the web app manifest only provides install metadata.
+- Camera flip needs a device with more than one camera, torch needs hardware and browser support, and native sharing, clipboard copy, and GIF export depend on API support.
+- Some custom colors in the Theme section may reset after reload; the highlight and backdrop under “Your Text” do persist.
+- The main test run covered Brave on Linux and Windows. Safari, Firefox, and real low-end mobile hardware still need broader coverage.
+- Photovi is a student project, not a commercial photobooth or printing service.
 
 ## Privacy
 
