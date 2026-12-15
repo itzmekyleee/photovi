@@ -275,7 +275,7 @@
                   <svg class="icon" aria-hidden="true"><use href="assets/icons/ui-icon-sprite.svg#sparkles"></use></svg>
                 </span>
                 <span>Stickers</span>
-                <span class="side-hint">Pick a photo first</span>
+                <span class="side-hint" id="sticker-hint">Pick, then tap a photo</span>
               </div>
               <div class="sticker-row" id="sticker-row"></div>
               <div class="stick-controls">
@@ -287,6 +287,7 @@
                   <button class="chip" id="remove-sticker">Remove sticker</button>
                   <button class="chip chip-muted" id="clear-stickers">Remove all</button>
                 </div>
+                <button class="chip sticker-done hidden" id="sticker-done" type="button">Done placing</button>
               </div>
             </div>
           </aside>
@@ -325,10 +326,29 @@
                 <span class="side-hint">Tap a photo to select it</span>
               </div>
               <p class="side-note">Use the buttons on each photo to retake, move, or remove it.</p>
-              <div class="frame-list" id="frame-list"></div>
               <div class="side-actions">
                 <button class="btn btn-ghost" id="retake-all">Retake all photos</button>
                 <button class="btn btn-primary" id="new-session">Start new session</button>
+              </div>
+              <div class="frame-list" id="frame-list"></div>
+              <div class="frame-selected-bar" id="frame-selected-bar" aria-label="Selected photo actions">
+                <div class="frame-selected-head">
+                  <span class="frame-selected-label" id="frame-selected-label">No photo selected</span>
+                </div>
+                <div class="frame-tools frame-tools-selected">
+                  <button class="frame-tool" id="frame-action-retake" type="button" title="Retake this photo" aria-label="Retake this photo">
+                    <svg class="icon" aria-hidden="true"><use href="assets/icons/ui-icon-sprite.svg#retake"></use></svg>
+                  </button>
+                  <button class="frame-tool" id="frame-action-left" type="button" title="Move photo left" aria-label="Move photo left">
+                    <svg class="icon" aria-hidden="true"><use href="assets/icons/ui-icon-sprite.svg#chevron-left"></use></svg>
+                  </button>
+                  <button class="frame-tool" id="frame-action-right" type="button" title="Move photo right" aria-label="Move photo right">
+                    <svg class="icon" aria-hidden="true"><use href="assets/icons/ui-icon-sprite.svg#chevron-right"></use></svg>
+                  </button>
+                  <button class="frame-tool is-remove" id="frame-action-remove" type="button" title="Remove photo" aria-label="Remove photo">
+                    <svg class="icon" aria-hidden="true"><use href="assets/icons/ui-icon-sprite.svg#close"></use></svg>
+                  </button>
+                </div>
               </div>
             </div>
           </aside>

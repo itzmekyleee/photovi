@@ -276,6 +276,7 @@ import {
   };
 
   function showScreen(name, direction) {
+    if (name !== 'result') disarmSticker();
     if (name === currentScreen) return;
     const prev = screens[currentScreen];
     const next = screens[name];
@@ -570,6 +571,8 @@ import {
   function applyOrientationClass() {
     viewfinder.classList.toggle('viewfinder-portrait', state.orientation === 'portrait');
     viewfinder.classList.toggle('viewfinder-landscape', state.orientation === 'landscape');
+    const frameList = $('frame-list');
+    if (frameList) frameList.dataset.orientation = state.orientation;
     resizeLive();
     updateThumbnails();
   }
@@ -794,6 +797,7 @@ import {
     clearStripError();
     state.sessionRunning = true;
     startBtn.disabled = true;
+    syncFrameActions();
     state.frames = new Array(state.shots).fill(null);
     state.stickerMap = {};
     buildDots();
@@ -820,6 +824,7 @@ import {
   async function finalizeSession() {
     state.sessionRunning = false;
     startBtn.disabled = false;
+    syncFrameActions();
     state.stripNumber = nextStripNumber();
     sound.finish();
     celebrate();
@@ -881,61 +886,112 @@ import {
   }
 
   // ---------- Session editing ----------
+  function markFrameSelected(i) {
+    if (i == null || i < 0 || i >= state.frames.length) return;
+    state.selectedFrame = i;
+    state.selectedSticker = null;
+    const list = $('frame-list');
+    if (list) {
+      Array.from(list.children).forEach((item, idx) => {
+        const on = idx === i;
+        item.classList.toggle('selected', on);
+        const btn = item.querySelector('.frame-select');
+        if (btn) btn.setAttribute('aria-pressed', String(on));
+      });
+    }
+    syncFrameActions();
+  }
+
+  function syncFrameActions() {
+    const label = $('frame-selected-label');
+    const bar = $('frame-selected-bar');
+    const i = state.selectedFrame;
+    const has = i != null && i >= 0 && i < state.frames.length;
+    if (!label || !bar) return;
+
+    bar.classList.toggle('is-empty', !has);
+    label.textContent = has ? `Photo ${i + 1} of ${state.frames.length} selected` : 'No photo selected';
+
+    const setState = (id, disabled, onClick) => {
+      const btn = $(id);
+      if (!btn) return;
+      btn.disabled = !!disabled;
+      btn.classList.toggle('is-empty', !!disabled);
+      btn.onclick = (ev) => {
+        ev.preventDefault();
+        if (btn.disabled) return;
+        onClick();
+      };
+    };
+
+    if (!has) {
+      setState('frame-action-retake', true, () => {});
+      setState('frame-action-left', true, () => {});
+      setState('frame-action-right', true, () => {});
+      setState('frame-action-remove', true, () => {});
+      return;
+    }
+
+    setState('frame-action-retake', state.sessionRunning || !camera.isRunning(), () => retakeFrame(i));
+    setState('frame-action-left', i === 0 || state.sessionRunning, () => moveFrame(i, -1));
+    setState('frame-action-right', i === state.frames.length - 1 || state.sessionRunning, () => moveFrame(i, 1));
+    setState('frame-action-remove', state.sessionRunning || state.frames.length <= 1, () => deleteFrame(i));
+  }
+
+  function wireFrameActions() {
+    // Buttons are wired dynamically in syncFrameActions() so they always target the selected frame.
+    syncFrameActions();
+  }
+
   function renderFrameList() {
     const list = $('frame-list');
+    const scrollTop = list.scrollTop;
     list.innerHTML = '';
+    list.dataset.orientation = state.orientation;
     state.frames.forEach((src, i) => {
-      const item = el('div', 'frame-item' + (state.selectedFrame === i ? ' selected' : ''));
+      const selected = state.selectedFrame === i;
+      const item = el('div', 'frame-item' + (selected ? ' selected' : ''));
 
       const selectBtn = document.createElement('button');
       selectBtn.type = 'button';
       selectBtn.className = 'frame-select';
-      selectBtn.setAttribute('aria-pressed', String(state.selectedFrame === i));
+      selectBtn.setAttribute('aria-pressed', String(selected));
       selectBtn.setAttribute('aria-label', `Select photo ${i + 1}`);
+      selectBtn.title = `Select photo ${i + 1}`;
 
+      const thumb = el('div', 'frame-thumb');
       const img = document.createElement('img');
       img.alt = '';
+      img.loading = 'lazy';
       if (src) img.src = src;
       else img.style.visibility = 'hidden';
+      thumb.appendChild(img);
 
-      const meta = el('div', 'frame-meta');
-      meta.append(
-        el('span', 'frame-num', `Frame ${i + 1}`),
-        el('span', 'frame-sub', ORIENTATIONS[state.orientation].label),
-      );
+      const badge = el('span', 'frame-badge', String(i + 1));
 
-      selectBtn.append(img, meta, el('span', 'frame-state', 'Selected'));
+      selectBtn.append(thumb, badge);
+      item.appendChild(selectBtn);
 
-      const tools = el('div', 'frame-tools');
-
-      const addTool = (name, title, disabled, fn) => {
-        const b = el('button', 'frame-tool');
-        b.appendChild(icon(name));
-        b.title = title;
-        b.setAttribute('aria-label', title);
-        b.addEventListener('click', (ev) => {
-          ev.stopPropagation();
-          if (disabled) return;
-          fn();
-        });
-        if (disabled) b.classList.add('is-empty');
-        tools.appendChild(b);
-      };
-
-      addTool('retake', 'Retake this photo', state.sessionRunning || !camera.isRunning(), () => retakeFrame(i));
-      addTool('chevron-left', 'Move photo left', i === 0 || state.sessionRunning, () => moveFrame(i, -1));
-      addTool('chevron-right', 'Move photo right', i === state.frames.length - 1 || state.sessionRunning, () => moveFrame(i, 1));
-      addTool('close', 'Remove photo', state.sessionRunning, () => deleteFrame(i));
-
-      item.append(selectBtn, tools);
       const select = () => {
-        state.selectedFrame = i;
-        state.selectedSticker = null;
-        renderFrameList();
+        // While a sticker is armed, tapping a photo places it here (centred).
+        if (armedStickerId) {
+          addStickerToCell(armedStickerId, i, { x: 0.5, y: 0.5 }, { x: 0, y: 0, w: 1, h: 1 });
+          return;
+        }
+        if (state.selectedFrame === i) return;
+        markFrameSelected(i);
       };
       item.addEventListener('click', select);
+      selectBtn.addEventListener('click', (ev) => {
+        ev.preventDefault();
+        ev.stopPropagation();
+        select();
+      });
       list.appendChild(item);
     });
+
+    syncFrameActions();
+    list.scrollTop = scrollTop;
 
     const info = $('result-strip-info');
     if (info) {
@@ -948,6 +1004,7 @@ import {
     if (state.sessionRunning || !camera.isRunning()) return;
     state.sessionRunning = true;
     startBtn.disabled = true;
+    syncFrameActions();
     showScreen('booth', null);
     sound.ready();
     await wait(160);
@@ -983,6 +1040,12 @@ import {
 
   async function deleteFrame(i) {
     if (state.sessionRunning || state.frames.length <= 1) return;
+    const ok = await confirmDialog({
+      title: `Remove photo ${i + 1}?`,
+      message: 'This photo will be removed from the strip. This cannot be undone.',
+      confirmText: 'Remove photo',
+    });
+    if (!ok) return;
     state.frames.splice(i, 1);
     // Re-key stickers above the removed cell.
     const remap = {};
@@ -999,34 +1062,74 @@ import {
   }
 
   // ---------- Stickers ----------
+  // Stamp mode: a sticker stays "armed" until it is placed on a photo by
+  // tapping that photo on the strip. Keeps 10+ shot strips to two taps.
+  let armedStickerId = null;
+
+  function updateStickerHint() {
+    const hint = $('sticker-hint');
+    if (hint) {
+      hint.textContent = armedStickerId ? 'Tap a photo to place' : 'Pick, then tap a photo';
+    }
+    const done = $('sticker-done');
+    if (done) done.classList.toggle('hidden', !armedStickerId);
+    const row = $('sticker-row');
+    if (row) {
+      row.querySelectorAll('.sticker-btn').forEach((b) => {
+        b.classList.toggle('armed', b.dataset.stickerId === armedStickerId);
+      });
+    }
+    const canvas = $('result-canvas');
+    if (canvas) canvas.classList.toggle('placing', !!armedStickerId);
+  }
+
+  function setArmedSticker(id) {
+    armedStickerId = armedStickerId === id ? null : id;
+    updateStickerHint();
+  }
+
+  function disarmSticker() {
+    if (!armedStickerId) return;
+    armedStickerId = null;
+    updateStickerHint();
+  }
+
   function buildStickerRow() {
     const row = $('sticker-row');
     STICKERS.forEach(({ id, label }) => {
       const b = el('button', 'sticker-btn');
+      b.dataset.stickerId = id;
       b.title = `Stick ${/^[aeiou]/.test(label) ? 'an' : 'a'} ${label}`;
       b.setAttribute('aria-label', b.title);
       const thumb = el('img', 'sticker-thumb');
       thumb.src = stickerSrc(id);
       thumb.alt = '';
       b.appendChild(thumb);
-      b.addEventListener('click', () => addSticker(id));
+      b.addEventListener('click', () => setArmedSticker(id));
       row.appendChild(b);
     });
+    updateStickerHint();
   }
 
-  function addSticker(id) {
-    const i = state.selectedFrame;
-    if (i == null || state.frames[i] == null) {
-      toast('Pick a photo first, then add a sticker.');
-      return;
-    }
+  function addStickerToCell(id, i, pt, rect) {
+    if (i == null || i < 0 || i >= state.frames.length) return false;
+    if (state.frames[i] == null) return false;
     if (!state.stickerMap[i]) state.stickerMap[i] = [];
     const size = Number($('stick-size').value) / 100;
     const st = makeSticker(id, size);
+    const min = Math.min(rect.w, rect.h);
+    const halfX = rect.w ? (size * min) / 2 / rect.w : 0;
+    const halfY = rect.h ? (size * min) / 2 / rect.h : 0;
+    const nx = rect.w ? (pt.x - rect.x) / rect.w : 0.5;
+    const ny = rect.h ? (pt.y - rect.y) / rect.h : 0.5;
+    st.x = Math.max(halfX, Math.min(1 - halfX, nx));
+    st.y = Math.max(halfY, Math.min(1 - halfY, ny));
     state.stickerMap[i].push(st);
+    markFrameSelected(i);
     state.selectedSticker = { i, idx: state.stickerMap[i].length - 1 };
     composeResult();
     schedulePersist();
+    return true;
   }
 
   function onStickSize() {
@@ -1093,6 +1196,16 @@ import {
     return rects;
   }
 
+  function hitCell(pt, rects) {
+    for (let i = 0; i < rects.length; i++) {
+      const r = rects[i];
+      if (pt.x >= r.x && pt.x <= r.x + r.w && pt.y >= r.y && pt.y <= r.y + r.h) {
+        return i;
+      }
+    }
+    return -1;
+  }
+
   function hitSticker(pt, rects) {
     for (let i = 0; i < rects.length; i++) {
       const rect = rects[i];
@@ -1140,15 +1253,34 @@ import {
 
     resultCanvas.addEventListener('pointerdown', (ev) => {
       if (!resultCanvas.width || !state.frames.length) return;
-      if (!Object.keys(state.stickerMap).length) return;
-      const hit = hitSticker(canvasPoint(ev, resultCanvas), cellRects(resultCanvas, state.frames));
-      if (!hit) return;
-      ev.preventDefault();
-      drag = hit;
-      dragPointerId = ev.pointerId;
-      state.selectedSticker = { i: hit.frame, idx: hit.idx };
-      resultCanvas.setPointerCapture(ev.pointerId);
-      resultCanvas.classList.add('dragging');
+      const pt = canvasPoint(ev, resultCanvas);
+      const rects = cellRects(resultCanvas, state.frames);
+
+      // Stamp mode: place the armed sticker on the tapped photo.
+      if (armedStickerId) {
+        const cell = hitCell(pt, rects);
+        if (cell < 0) return;
+        ev.preventDefault();
+        addStickerToCell(armedStickerId, cell, pt, rects[cell]);
+        return;
+      }
+
+      const hit = hitSticker(pt, rects);
+      if (hit) {
+        ev.preventDefault();
+        drag = hit;
+        dragPointerId = ev.pointerId;
+        state.selectedSticker = { i: hit.frame, idx: hit.idx };
+        resultCanvas.setPointerCapture(ev.pointerId);
+        resultCanvas.classList.add('dragging');
+        return;
+      }
+
+      // A plain tap on a photo selects it, ready for the next sticker.
+      const cell = hitCell(pt, rects);
+      if (cell >= 0 && cell !== state.selectedFrame) {
+        markFrameSelected(cell);
+      }
     });
 
     resultCanvas.addEventListener('pointermove', (ev) => {
@@ -1723,6 +1855,7 @@ import {
     syncStyleToPanel();
     wireStyle();
     wireTabs();
+    wireFrameActions();
 
     // Wire collapsible panel sections
     document.querySelectorAll('.panel-section-header[data-toggle]').forEach(header => {
@@ -1760,6 +1893,10 @@ import {
     $('stick-size').addEventListener('input', onStickSize);
     $('remove-sticker').addEventListener('click', removeSelectedSticker);
     $('clear-stickers').addEventListener('click', clearStickers);
+    $('sticker-done').addEventListener('click', disarmSticker);
+    document.addEventListener('keydown', (ev) => {
+      if (ev.key === 'Escape') disarmSticker();
+    });
     wireStickerDrag();
 
     wireAction('dl-png', () => doExport('png'));
