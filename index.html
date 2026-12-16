@@ -28,21 +28,25 @@
         <span class="tagline">Snap it. Strip it. Share it.</span>
       </div>
       <div class="topbar-actions">
-        <button class="icon-btn" id="about-btn" title="About Photovi" aria-label="About Photovi">
+        <button class="icon-btn nav-btn" id="about-btn" title="About Photovi" aria-label="About Photovi">
           <svg class="icon" aria-hidden="true"><use href="assets/icons/ui-icon-sprite.svg#info"></use></svg>
+          <span class="nav-label">About</span>
         </button>
-        <button class="icon-btn" id="mute-btn" title="Sound on or off" aria-label="Sound on or off">
+        <button class="icon-btn nav-btn nav-toggle" id="mute-btn" title="Sound on or off" aria-label="Sound on or off" aria-pressed="true">
           <svg class="icon" id="mute-glyph" aria-hidden="true">
             <use href="assets/icons/ui-icon-sprite.svg#sound-on"></use>
           </svg>
+          <span class="nav-label">Sound</span>
         </button>
-        <button class="icon-btn" id="theme-btn" title="Dark mode on or off" aria-label="Dark mode on or off">
+        <button class="icon-btn nav-btn nav-toggle" id="theme-btn" title="Dark mode on or off" aria-label="Dark mode on or off" aria-pressed="false">
           <svg class="icon" id="theme-glyph" aria-hidden="true">
             <use href="assets/icons/ui-icon-sprite.svg#sun"></use>
           </svg>
+          <span class="nav-label">Theme</span>
         </button>
-        <button class="icon-btn" id="gallery-btn" title="Open your saved strips" aria-label="Open your saved strips">
+        <button class="icon-btn nav-btn" id="gallery-btn" title="Open your saved strips" aria-label="Open your saved strips">
           <svg class="icon" aria-hidden="true"><use href="assets/icons/ui-icon-sprite.svg#strip"></use></svg>
+          <span class="nav-label">Strips</span>
         </button>
       </div>
     </header>
@@ -281,7 +285,13 @@
               <div class="stick-controls">
                 <label class="stick-size">
                   <span>Sticker size</span>
-                  <input type="range" id="stick-size" min="12" max="46" value="26" />
+                  <input type="range" id="stick-size" min="12" max="46" value="26" aria-describedby="stick-size-val" />
+                  <output class="stick-deg" id="stick-size-val" for="stick-size"><span class="stick-sign"></span><span class="stick-num">26</span><span class="stick-unit">%</span></output>
+                </label>
+                <label class="stick-size">
+                  <span>Rotate</span>
+                  <input type="range" id="stick-rotate" min="-180" max="180" step="5" value="0" aria-describedby="stick-rotate-val" />
+                  <output class="stick-deg" id="stick-rotate-val" for="stick-rotate"><span class="stick-sign"></span><span class="stick-num">0</span><span class="stick-unit">°</span></output>
                 </label>
                 <div class="stick-actions">
                   <button class="chip" id="remove-sticker">Remove sticker</button>

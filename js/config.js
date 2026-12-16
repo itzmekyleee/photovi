@@ -6,6 +6,9 @@ export const FILTERS = [
   { id: 'vintage', label: 'Warm', css: 'sepia(0.45) contrast(1.05) brightness(1.05) saturate(1.15)' },
   { id: 'cool', label: 'Blue', css: 'saturate(1.3) hue-rotate(-8deg) contrast(1.05) brightness(1.02)' },
   { id: 'flash', label: 'Bright', css: 'saturate(1.45) contrast(1.18) brightness(1.1)' },
+  { id: 'faded', label: 'Faded', css: 'contrast(0.88) brightness(1.1) saturate(0.8) sepia(0.12)' },
+  { id: 'punch', label: 'Punch', css: 'saturate(1.7) contrast(1.28) brightness(1.02)' },
+  { id: 'golden', label: 'Golden', css: 'sepia(0.35) saturate(1.4) contrast(1.05) brightness(1.06) hue-rotate(-6deg)' },
 ];
 
 export const ORIENTATIONS = {

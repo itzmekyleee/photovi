@@ -15,6 +15,9 @@ export const STICKERS = [
   { id: 'flower', label: 'flower' },
   { id: 'butterfly', label: 'butterfly' },
   { id: 'aperture', label: 'aperture' },
+  { id: 'smile', label: 'smiley face' },
+  { id: 'camera', label: 'camera' },
+  { id: 'planet', label: 'planet' },
 ];
 
 const byId = new Map(STICKERS.map((s) => [s.id, s]));
@@ -82,7 +85,8 @@ export function resolveStickerId(sticker) {
 }
 
 // A sticker placed on a frame: artwork id, relative position (0..1) within the
-// cell, and relative size (fraction of the cell's short side).
-export function makeSticker(id, size = 0.26) {
-  return { id, x: 0.5, y: 0.5, size };
+// cell, relative size (fraction of the cell's short side), and rotation in
+// degrees around its own centre.
+export function makeSticker(id, size = 0.26, rot = 0) {
+  return { id, x: 0.5, y: 0.5, size, rot };
 }

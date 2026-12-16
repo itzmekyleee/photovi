@@ -325,6 +325,57 @@ body::before {
     transform: scale(0.94);
 }
 
+/* Labelled topbar actions: icon + short text so the header is self-explanatory. */
+.nav-btn {
+    width: auto;
+    height: 40px;
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 0 12px;
+    border-radius: var(--r-pill);
+}
+
+.nav-label {
+    font-size: 12.5px;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    white-space: nowrap;
+}
+
+/* Active indicator: the page buttons (About / Strips) fill with the accent
+   tint while their screen is open. */
+.nav-btn.is-active {
+    color: var(--accent-ink);
+    border-color: var(--accent-line);
+    background: var(--accent-soft);
+    box-shadow: 0 0 0 2px var(--accent-soft), var(--sh-1);
+}
+
+/* Toggles (Sound / Theme) keep the neutral pill and show a small status dot,
+   grey when off and accent-lit when on. */
+.nav-toggle::after {
+    content: '';
+    width: 6px;
+    height: 6px;
+    flex: none;
+    border-radius: 50%;
+    background: var(--border-strong);
+    transition: background 0.22s ease, box-shadow 0.22s ease;
+}
+
+.nav-toggle.is-active::after {
+    background: var(--accent);
+    box-shadow: 0 0 0 3px var(--accent-soft);
+}
+
+.nav-toggle.is-active {
+    color: var(--accent-ink);
+    border-color: var(--accent-line);
+    background: var(--glass-strong);
+    box-shadow: var(--sh-1);
+}
+
 /* ---------- 5. Icons ----------
    Every glyph is a symbol in assets/icons/ui-icon-sprite.svg. Strokes are currentColor,
    so an icon simply inherits the colour of the control that contains it. */
@@ -1262,6 +1313,11 @@ body::before {
 }
 
 /* Filter thumbnails */
+.chips-filter {
+    flex-wrap: wrap;
+    overflow: visible;
+}
+
 .filter-chip {
     appearance: none;
     display: flex;
@@ -2067,6 +2123,12 @@ body::before {
     font-weight: 600;
 }
 
+/* A fixed label column keeps the size and rotate tracks on the same axis. */
+.stick-size > span {
+    flex: none;
+    width: 76px;
+}
+
 .stick-size input[type='range'] {
     flex: 1;
     height: 20px;
@@ -2074,6 +2136,39 @@ body::before {
     background: none;
     accent-color: var(--accent);
     cursor: pointer;
+}
+
+.stick-deg {
+    flex: none;
+    width: 40px;
+    display: inline-flex;
+    justify-content: flex-end;
+    align-items: baseline;
+    color: var(--text-3);
+    font-size: 11.5px;
+    font-weight: 500;
+    line-height: 1.2;
+    font-variant-numeric: tabular-nums;
+}
+
+/* Split sign / value / unit so the numbers and the % and ° units stack
+   exactly, even when a rotation is negative. */
+.stick-sign {
+    flex: none;
+    width: 7px;
+    text-align: center;
+}
+
+.stick-num {
+    flex: none;
+    min-width: 17px;
+    text-align: right;
+}
+
+.stick-unit {
+    flex: none;
+    width: 10px;
+    text-align: left;
 }
 
 .stick-actions {
@@ -3138,6 +3233,12 @@ body::before {
         height: calc(44px / var(--ui-zoom));
     }
 
+    /* Labelled header buttons stay pill-width; only the hit target grows. */
+    .nav-btn {
+        width: auto;
+        height: calc(44px / var(--ui-zoom));
+    }
+
     .stepper-btn {
         width: calc(34px / var(--ui-zoom));
         height: calc(34px / var(--ui-zoom));
@@ -3221,6 +3322,50 @@ body::before {
     .result-layout {
         grid-template-columns: minmax(0, 1fr);
         gap: 20px;
+    }
+}
+
+/* Labelled header actions drop to their own centred row when space is tight,
+   then become compact icon-over-label buttons on small phones. */
+@media (max-width: 720px) {
+    .topbar {
+        flex-wrap: wrap;
+    }
+
+    .topbar-actions {
+        width: 100%;
+        justify-content: center;
+    }
+}
+
+@media (max-width: 520px) {
+    .nav-btn {
+        flex: 1 1 0;
+        height: 48px;
+        flex-direction: column;
+        gap: 3px;
+        padding: 4px 6px;
+        border-radius: var(--r-sm);
+    }
+
+    /* The status dot moves to the corner so it does not sit under the label. */
+    .nav-toggle {
+        position: relative;
+    }
+
+    .nav-toggle::after {
+        position: absolute;
+        top: 8px;
+        right: 10px;
+    }
+
+    .nav-label {
+        font-size: 10.5px;
+    }
+
+    .nav-btn .icon {
+        width: 17px;
+        height: 17px;
     }
 }
 

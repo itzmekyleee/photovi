@@ -1,0 +1,31 @@
+<svg width="24" height="24" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+  <!-- Photovi sticker "planet" — Ringed planet. Drawn onto the strip canvas as
+       an Image, so it needs explicit width/height. The keyline filter dilates
+       the artwork's alpha into a white die-cut edge, the way a physical
+       sticker reads against a photo. -->
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#93C5FD"/>
+      <stop offset="1" stop-color="#3B82F6"/>
+    </linearGradient>
+    <filter id="keyline" x="-30%" y="-30%" width="160%" height="160%">
+      <feMorphology in="SourceAlpha" operator="dilate" radius="1.1" result="spread"/>
+      <feFlood flood-color="#ffffff" flood-opacity="0.94" result="white"/>
+      <feComposite in="white" in2="spread" operator="in" result="edge"/>
+      <feMerge>
+        <feMergeNode in="edge"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+  <g filter="url(#keyline)">
+    <g transform="translate(12 12) scale(0.84) translate(-12 -12)">
+    <circle cx="12" cy="12" r="8.1" fill="url(#g)"/>
+    <circle cx="9.3" cy="9.5" r="1.35" fill="#1D4ED8" opacity="0.3"/>
+    <circle cx="14.4" cy="14.6" r="1.65" fill="#1D4ED8" opacity="0.28"/>
+    <circle cx="15" cy="8.9" r="0.9" fill="#1D4ED8" opacity="0.25"/>
+    <ellipse cx="8.9" cy="7.8" rx="2.3" ry="1.25" transform="rotate(-30 8.9 7.8)" fill="#ffffff" opacity="0.35"/>
+    <ellipse cx="12" cy="12.6" rx="10.3" ry="3.1" transform="rotate(-18 12 12.6)" fill="none" stroke="#FBBF24" stroke-width="1.7"/>
+    </g>
+  </g>
+</svg>

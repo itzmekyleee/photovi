@@ -112,11 +112,15 @@ function drawSticker(ctx, x, y, w, h, sticker) {
   const img = stickerImage(resolveStickerId(sticker));
   if (!img) return;
   const size = sticker.size * Math.min(w, h);
+  const cx = x + sticker.x * w;
+  const cy = y + sticker.y * h;
   ctx.save();
+  ctx.translate(cx, cy);
+  ctx.rotate(((sticker.rot || 0) * Math.PI) / 180);
   ctx.shadowColor = 'rgba(0,0,0,0.28)';
   ctx.shadowBlur = size * 0.12;
   ctx.shadowOffsetY = size * 0.04;
-  ctx.drawImage(img, x + sticker.x * w - size / 2, y + sticker.y * h - size / 2, size, size);
+  ctx.drawImage(img, -size / 2, -size / 2, size, size);
   ctx.restore();
 }
 

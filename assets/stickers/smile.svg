@@ -1,0 +1,31 @@
+<svg width="24" height="24" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+  <!-- Photovi sticker "smile" — Smiley face. Drawn onto the strip canvas as an
+       Image, so it needs explicit width/height. The keyline filter dilates the
+       artwork's alpha into a white die-cut edge, the way a physical sticker
+       reads against a photo. -->
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FDE68A"/>
+      <stop offset="1" stop-color="#F59E0B"/>
+    </linearGradient>
+    <filter id="keyline" x="-30%" y="-30%" width="160%" height="160%">
+      <feMorphology in="SourceAlpha" operator="dilate" radius="1.1" result="spread"/>
+      <feFlood flood-color="#ffffff" flood-opacity="0.94" result="white"/>
+      <feComposite in="white" in2="spread" operator="in" result="edge"/>
+      <feMerge>
+        <feMergeNode in="edge"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+  <g filter="url(#keyline)">
+    <g transform="translate(12 12) scale(0.84) translate(-12 -12)">
+    <circle cx="12" cy="12" r="9.2" fill="url(#g)"/>
+    <circle cx="9" cy="9.9" r="1.25" fill="#7C2D12"/>
+    <circle cx="15" cy="9.9" r="1.25" fill="#7C2D12"/>
+    <path d="M8 14.1C9.2 16.2 10.5 17.1 12 17.1C13.5 17.1 14.8 16.2 16 14.1" fill="none" stroke="#7C2D12" stroke-width="1.7" stroke-linecap="round"/>
+    <ellipse cx="7.1" cy="12.4" rx="1.4" ry="0.9" fill="#FB7185" opacity="0.5"/>
+    <ellipse cx="16.9" cy="12.4" rx="1.4" ry="0.9" fill="#FB7185" opacity="0.5"/>
+    </g>
+  </g>
+</svg>

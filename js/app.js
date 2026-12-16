@@ -134,6 +134,8 @@ import {
   const muteGlyph = $('mute-glyph');
   const themeBtn = $('theme-btn');
   const themeGlyph = $('theme-glyph');
+  const aboutBtn = $('about-btn');
+  const galleryBtn = $('gallery-btn');
 
   const confirmModal = $('confirm-modal');
   const confirmTitle = $('confirm-title');
@@ -309,6 +311,31 @@ import {
     next.addEventListener('animationend', finish);
 
     currentScreen = name;
+    syncNavState();
+  }
+
+  // ---------- Header active state ----------
+  // Page buttons (About / Strips) light up while their screen is open; the
+  // toggles (Sound / Theme) show a lit dot while the option is on.
+  function syncNavState() {
+    const onAbout = currentScreen === 'about';
+    const onStrips = currentScreen === 'gallery' || currentScreen === 'record';
+
+    aboutBtn.classList.toggle('is-active', onAbout);
+    if (onAbout) aboutBtn.setAttribute('aria-current', 'page');
+    else aboutBtn.removeAttribute('aria-current');
+
+    galleryBtn.classList.toggle('is-active', onStrips);
+    if (onStrips) galleryBtn.setAttribute('aria-current', 'page');
+    else galleryBtn.removeAttribute('aria-current');
+
+    const soundOn = !isMuted();
+    muteBtn.classList.toggle('is-active', soundOn);
+    muteBtn.setAttribute('aria-pressed', String(soundOn));
+
+    const dark = document.documentElement.getAttribute('data-theme') === 'dark';
+    themeBtn.classList.toggle('is-active', dark);
+    themeBtn.setAttribute('aria-pressed', String(dark));
   }
 
   function theme() {
@@ -900,6 +927,7 @@ import {
       });
     }
     syncFrameActions();
+    syncStickerControls();
   }
 
   function syncFrameActions() {
@@ -1057,6 +1085,7 @@ import {
     state.stickerMap = remap;
     if (state.selectedFrame >= state.frames.length) state.selectedFrame = state.frames.length - 1;
     state.selectedSticker = null;
+    syncStickerControls();
     renderFrameList();
     await composeResult();
   }
@@ -1066,10 +1095,64 @@ import {
   // tapping that photo on the strip. Keeps 10+ shot strips to two taps.
   let armedStickerId = null;
 
+  function selectedStickerObj() {
+    const sel = state.selectedSticker;
+    if (!sel) return null;
+    const arr = state.stickerMap[sel.i];
+    return (arr && arr[sel.idx]) || null;
+  }
+
+  // Values render as sign / number / unit spans so the two readouts line up
+  // digit-for-digit; the sign slot stops negative angles from shifting them.
+  function renderReadout(id, value, unit) {
+    const el = $(id);
+    if (!el) return;
+    const rounded = Math.round(value);
+    const sign = el.querySelector('.stick-sign');
+    const num = el.querySelector('.stick-num');
+    const un = el.querySelector('.stick-unit');
+    if (!sign || !num || !un) {
+      el.textContent = `${rounded}${unit}`;
+      return;
+    }
+    sign.textContent = rounded < 0 ? '\u2212' : '';
+    num.textContent = String(Math.abs(rounded));
+    un.textContent = unit;
+  }
+
+  function setRotateReadout(deg) {
+    renderReadout('stick-rotate-val', deg, '°');
+  }
+
+  function setSizeReadout(pct) {
+    renderReadout('stick-size-val', pct, '%');
+  }
+
+  // Keep the size / rotate sliders in step with whichever sticker is selected,
+  // so moving them edits that sticker instead of jumping to a new value.
+  function syncStickerControls() {
+    const st = selectedStickerObj();
+    if (st) {
+      const sizeInput = $('stick-size');
+      const pct = Math.round(st.size * 100);
+      if (sizeInput) sizeInput.value = pct;
+      setSizeReadout(pct);
+      const rotInput = $('stick-rotate');
+      const deg = Math.round(st.rot || 0);
+      if (rotInput) rotInput.value = deg;
+      setRotateReadout(deg);
+    }
+    updateStickerHint();
+  }
+
   function updateStickerHint() {
     const hint = $('sticker-hint');
     if (hint) {
-      hint.textContent = armedStickerId ? 'Tap a photo to place' : 'Pick, then tap a photo';
+      hint.textContent = armedStickerId
+        ? 'Tap a photo to place'
+        : selectedStickerObj()
+          ? 'Drag to move • rotate below'
+          : 'Pick, then tap a photo';
     }
     const done = $('sticker-done');
     if (done) done.classList.toggle('hidden', !armedStickerId);
@@ -1116,7 +1199,8 @@ import {
     if (state.frames[i] == null) return false;
     if (!state.stickerMap[i]) state.stickerMap[i] = [];
     const size = Number($('stick-size').value) / 100;
-    const st = makeSticker(id, size);
+    const rot = Number($('stick-rotate').value) || 0;
+    const st = makeSticker(id, size, rot);
     const min = Math.min(rect.w, rect.h);
     const halfX = rect.w ? (size * min) / 2 / rect.w : 0;
     const halfY = rect.h ? (size * min) / 2 / rect.h : 0;
@@ -1127,17 +1211,32 @@ import {
     state.stickerMap[i].push(st);
     markFrameSelected(i);
     state.selectedSticker = { i, idx: state.stickerMap[i].length - 1 };
+    syncStickerControls();
     composeResult();
     schedulePersist();
     return true;
   }
 
   function onStickSize() {
+    const pct = Number($('stick-size').value) || 0;
+    setSizeReadout(pct);
     const sel = state.selectedSticker;
-    if (!sel) return;
+    if (!sel) return; // no selection: value becomes the default for the next sticker
     const arr = state.stickerMap[sel.i];
     if (!arr || !arr[sel.idx]) return;
-    arr[sel.idx].size = Number($('stick-size').value) / 100;
+    arr[sel.idx].size = pct / 100;
+    composeResult();
+    schedulePersist();
+  }
+
+  function onStickRotate() {
+    const input = $('stick-rotate');
+    if (!input) return;
+    const deg = Number(input.value) || 0;
+    setRotateReadout(deg);
+    const st = selectedStickerObj();
+    if (!st) return; // no selection: value becomes the default for the next sticker
+    st.rot = deg;
     composeResult();
     schedulePersist();
   }
@@ -1151,6 +1250,7 @@ import {
       if (!arr.length) delete state.stickerMap[sel.i];
     }
     state.selectedSticker = null;
+    syncStickerControls();
     composeResult();
     schedulePersist();
   }
@@ -1158,6 +1258,7 @@ import {
   function clearStickers() {
     state.stickerMap = {};
     state.selectedSticker = null;
+    syncStickerControls();
     composeResult();
     schedulePersist();
   }
@@ -1216,7 +1317,13 @@ import {
         const cx = rect.x + st.x * rect.w;
         const cy = rect.y + st.y * rect.h;
         const half = (st.size * Math.min(rect.w, rect.h)) / 2;
-        if (Math.abs(pt.x - cx) <= half && Math.abs(pt.y - cy) <= half) {
+        // Rotate the point into the sticker's own frame so rotated corners hit.
+        const a = ((st.rot || 0) * Math.PI) / 180;
+        const dx = pt.x - cx;
+        const dy = pt.y - cy;
+        const lx = dx * Math.cos(a) + dy * Math.sin(a);
+        const ly = -dx * Math.sin(a) + dy * Math.cos(a);
+        if (Math.abs(lx) <= half && Math.abs(ly) <= half) {
           return { frame: i, idx };
         }
       }
@@ -1271,6 +1378,7 @@ import {
         drag = hit;
         dragPointerId = ev.pointerId;
         state.selectedSticker = { i: hit.frame, idx: hit.idx };
+        syncStickerControls();
         resultCanvas.setPointerCapture(ev.pointerId);
         resultCanvas.classList.add('dragging');
         return;
@@ -1813,6 +1921,7 @@ import {
     document.documentElement.setAttribute('data-theme', t);
     setIcon(themeGlyph, t === 'dark' ? 'moon' : 'sun');
     localStorage.setItem(UI_THEME_KEY, t);
+    syncNavState();
   }
 
   function currentUiTheme() {
@@ -1835,6 +1944,7 @@ import {
   // ---------- Mute ----------
   function refreshMute() {
     setIcon(muteGlyph, isMuted() ? 'sound-off' : 'sound-on');
+    syncNavState();
   }
 
   // ---------- Init ----------
@@ -1891,6 +2001,7 @@ import {
     });
 
     $('stick-size').addEventListener('input', onStickSize);
+    $('stick-rotate').addEventListener('input', onStickRotate);
     $('remove-sticker').addEventListener('click', removeSelectedSticker);
     $('clear-stickers').addEventListener('click', clearStickers);
     $('sticker-done').addEventListener('click', disarmSticker);
